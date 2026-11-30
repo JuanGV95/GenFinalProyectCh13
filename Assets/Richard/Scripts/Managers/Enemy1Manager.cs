@@ -153,11 +153,16 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
             {
                 currentEnemyLife--;
                 //this spot is for running attack animation
-                animator.SetTrigger("Attack");
+                animator.SetBool("CanAttack",true);
                 //just to test how the lifebar goes down
                 PlayerDamage.instance.setDamage(enemyAttack);
                 //HealthBar.instance.HealthBarFill(enemyLife,currentEnemyLife);
             }
+            else
+            {
+                animator.SetBool("CanAttack",false);
+            }
+            
             
         }
         
