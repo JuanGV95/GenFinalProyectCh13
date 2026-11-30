@@ -23,12 +23,17 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
 
     private Coroutine coroutine; //test corrutine
 
+    //Calling animation 
+
+    private Animator animator;
+
 
     
 
     void Awake()
     {
-        
+        //Referencin animatior
+        animator = gameObject.GetComponent<Animator>();
         //It depends on floor tag
         floorCollider = GameObject.FindGameObjectWithTag("Piso").GetComponent<Collider>();
         
@@ -147,6 +152,8 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
             if (attackingDistance<3f && PlayerDamage.instance.GetLife()>=0)
             {
                 currentEnemyLife--;
+                //this spot is for running attack animation
+                animator.SetTrigger("Attack");
                 //just to test how the lifebar goes down
                 PlayerDamage.instance.setDamage(enemyAttack);
                 //HealthBar.instance.HealthBarFill(enemyLife,currentEnemyLife);
