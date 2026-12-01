@@ -1,13 +1,13 @@
 using UnityEngine;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 
 public class HealthBar : MonoBehaviour
 {
     public Slider slider;
-    public static HealthBar instance;
+    //public static HealthBar instance;
     void Awake()
     {
-        instance = this;
+        //instance = this;
     }
     public void HealthBarFill(float maxHealth, float currentHealth)
     {

@@ -5,14 +5,13 @@ using UnityEngine.AI;
 
 public class Enemy1Manager : MonoBehaviour, IEnemy
 {
-    public Vector3 enemyPosition { get ; set ; } 
-    public int enemyDamage { get ; set; } 
-    public float enemySpeed { get ; set ; }
-    public int enemyAttack { get ; set; }
-    public bool enemyAlert { get ; set ; }
-    public int enemyLife { get ; set ; }
+    public  Vector3 enemyPosition {get;set;} 
+    public int enemyDamage {get;set;} 
+    public int enemyAttack {get;set;} 
+    public static bool enemyAlert {get;set;} 
+    public int enemyLife {get;set;} 
 
-    public static Enemy1Manager instance; // Created and static instance reference for this class
+    //public static Enemy1Manager instance; // Created and static instance reference for this class
 
     //private GameObject floor; // surface where the npc will move
     Collider floorCollider; //collider form the floor
@@ -27,27 +26,36 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
 
     private Animator animator;
 
+    //test
+    private HealthBar healthbar;
 
-    
+
+     float currentEnemyLife;
 
     void Awake()
     {
+        healthbar = gameObject.GetComponentInChildren<HealthBar>();
         //Referencin animatior
         animator = gameObject.GetComponent<Animator>();
         //It depends on floor tag
         floorCollider = GameObject.FindGameObjectWithTag("Piso").GetComponent<Collider>();
         
-        instance = this; // proving features to make all methods 
-        SetLife(50);
-        SetAttack(1);
+        //instance = this; // proving features to make all methods 
+        
         
     }
 
     void Start()
-   {    //Created navMEshAgent by coding
+   {    
+        enemyLife = 50;
+        enemyAttack = 1;
+        enemyAlert = false;
+        currentEnemyLife = enemyLife;
+        healthbar.HealthBarFill(enemyLife,currentEnemyLife);
+        //Created navMEshAgent by coding
         agent = gameObject.AddComponent<NavMeshAgent>();
         //test to check the npc movment   
-        SetAlert(false);
+        
         StartCoroutine(WaitingForSurface());        
     }
 
@@ -57,39 +65,18 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
     {
        EnemyState();
        DetectingZone();
+       IsDead();
     }
-
-
-
-    public void SetAlert(bool enemyAlert)
-    {
-        this.enemyAlert = enemyAlert;// to set Enemy alert by AlertManager Class
-    }
-
-    public void SetAttack(int enemyAttack)
-    {
-       this.enemyAttack = enemyAttack;
-    }
-
-    public void SetDamage(int enemyDamage)
-    {
-        this.enemyDamage = enemyDamage;
-    }
+    
 
     public void SetEnemyMove(Vector3 enemyPosition)
     {
-       //test
        agent.SetDestination(enemyPosition);
     }
 
-    public void SetSpeed(float enemySpeed)
-    {
-        agent.speed = enemySpeed;
-    }
-    public void SetLife(int enemyLife)
-    {
-        this.enemyLife = enemyLife;
-    }
+        
+    
+  
     //Function to set a random range Between bounds
     private Vector3 setRandomMove()
     {
@@ -147,7 +134,7 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
             StartAttack();    
             StartCoroutine(ReduceEnemyLife(1));
             //Test purposes
-            float currentEnemyLife = enemyLife;
+            //float currentEnemyLife = enemyLife;
             //the damage will only occure if the distan is fewer than 2 units
             if (attackingDistance<3f && PlayerDamage.instance.GetLife()>=0)
             {
@@ -156,7 +143,7 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
                 animator.SetBool("CanAttack",true);
                 //just to test how the lifebar goes down
                 PlayerDamage.instance.setDamage(enemyAttack);
-                //HealthBar.instance.HealthBarFill(enemyLife,currentEnemyLife);
+                healthbar.HealthBarFill(enemyLife,currentEnemyLife);
             }
             else
             {
@@ -204,8 +191,17 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
         // to set first destination
         SetEnemyMove(finalPosition);
     }
-  
+
+    public void IsDead()
+    {
+        if (enemyLife < 1)
+        {
+            animator.SetBool("Death",true);
+            StartCoroutine(ReduceEnemyLife(2));
+            gameObject.SetActive(false);
+        }
+    
+    }
 
 
-   
 }

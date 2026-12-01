@@ -20,7 +20,7 @@ public class SpawnMananager : MonoBehaviour
 
     IEnumerator SpawnEnemies()
     {
-        if (Enemy1Manager.instance.enemyAlert && control)
+        if (Enemy1Manager.enemyAlert && control)
         {
             control = false;
             for (int i = 0; i<5; i++)

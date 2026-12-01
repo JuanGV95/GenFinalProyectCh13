@@ -26,7 +26,8 @@ public class AlertManager : MonoBehaviour
         playerPositon = player.transform.position;
         if (Vector3.Distance(playerPositon, watchingPointPosition) < radioDeAlerta)
         {
-            Enemy1Manager.instance.SetAlert(true);
+            //Enemy1Manager.instance.SetAlert(true);
+           Enemy1Manager.enemyAlert = true;
         }
     }
 
