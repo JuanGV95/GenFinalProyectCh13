@@ -6,6 +6,7 @@ public abstract class LocomotionState : HeroState
     protected HeroMotor Motor => Context.Motor;
     protected HeroInputReader Input => Context.Input;
     protected MovementData Data => Motor.Data;
+    protected HeroActionResolver Resolver => Context.ActionResolver;
 
     protected LocomotionStates States => Context.LocomotionStates;
 
@@ -17,13 +18,17 @@ public abstract class LocomotionState : HeroState
     {
         Vector3 direction = MovementUtility.GetCameraRelativeDirection(Input.MoveInput, Context.CameraTransform);
 
-        Motor.SetMovement(direction, speed);
+        float finalSpeed = speed * Resolver.MovementMultiplier;
+
+        Motor.SetMovement(direction, finalSpeed);
 
         UpdateFacing();
     }
 
     protected void UpdateFacing()
     {
+        if(!Resolver.CanRotate) return;
+
         Motor.SetFacingDirection(Context.CameraTransform.forward);
     }
 }

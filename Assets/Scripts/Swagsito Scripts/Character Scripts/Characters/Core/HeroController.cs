@@ -2,6 +2,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(HeroInputReader))]
 [RequireComponent(typeof(HeroMotor))]
+[RequireComponent(typeof(HeroAnimationController))]
 public class HeroController : MonoBehaviour
 {
 
@@ -9,8 +10,14 @@ public class HeroController : MonoBehaviour
 
     private HeroInputReader input;
     private HeroMotor motor;
+    private HeroAnimationController animationController;
     public StateMachine LocomotionMachine { get; private set; }
     public StateMachine ActionsMachine { get; private set; }
+
+    [Header("Action Configuration")]
+    [SerializeField] private ComboData primaryAttack;
+
+    [SerializeField] private AttackData heavyAttack;
 
     public HeroContext Context { get; private set; }
 
@@ -19,35 +26,47 @@ public class HeroController : MonoBehaviour
         input = GetComponent<HeroInputReader>();
         motor = GetComponent<HeroMotor>();
 
+        animationController = GetComponent<HeroAnimationController>();
+
         LocomotionMachine = new StateMachine();
         ActionsMachine = new StateMachine();
 
-        Context = new HeroContext(this, input, motor, cameraTransform, LocomotionMachine, ActionsMachine);
+        Context = new HeroContext(this, input, motor, animationController, cameraTransform, LocomotionMachine, ActionsMachine, primaryAttack, heavyAttack);
     }
 
     private void Start()
     {
+        animationController.Initialize(LocomotionMachine);
+
         motor.RefreshGround();
 
         LocomotionMachine.ChangeState(motor.IsGrounded ? Context.LocomotionStates.Idle : Context.LocomotionStates.Fall);
-        ActionsMachine.ChangeState(new NeutralActionState(Context));
+
+        ActionsMachine.ChangeState(Context.ActionStates.Neutral);
     }
 
     private void Update()
     {
-        LocomotionMachine.Tick(Time.deltaTime);
-        ActionsMachine.Tick(Time.deltaTime);
-       
+        float deltaTime = Time.deltaTime;
+
+        ActionsMachine.Tick(deltaTime);
+        LocomotionMachine.Tick(deltaTime);
+
+        animationController.Tick(deltaTime);
     }
 
     private void FixedUpdate()
     {
+        float fixedDeltaTime = Time.fixedDeltaTime;
+
         motor.RefreshGround();
 
-        LocomotionMachine.FixedTick(Time.fixedDeltaTime);
-        ActionsMachine.FixedTick(Time.fixedDeltaTime);
+        ActionsMachine.FixedTick(fixedDeltaTime);
+        LocomotionMachine.FixedTick(fixedDeltaTime);
 
-        motor.FixedTick(Time.fixedDeltaTime);
+        motor.SetRotationAllowed(Context.ActionResolver.CanRotate);
+
+        motor.FixedTick(fixedDeltaTime);
     }
 
 }

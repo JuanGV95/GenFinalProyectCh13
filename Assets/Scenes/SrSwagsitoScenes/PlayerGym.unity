@@ -274,7 +274,6 @@ GameObject:
   - component: {fileID: 231781248}
   - component: {fileID: 231781247}
   - component: {fileID: 231781246}
-  - component: {fileID: 231781250}
   m_Layer: 6
   m_Name: Floor
   m_TagString: Untagged
@@ -376,28 +375,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &231781250
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 231781245}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: b35bf955cb370c843ae617c178fac921, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &322753742
 GameObject:
   m_ObjectHideFlags: 0
@@ -685,13 +662,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 819221650}
-  - component: {fileID: 819221647}
   - component: {fileID: 819221655}
-  - component: {fileID: 819221646}
+  - component: {fileID: 819221647}
   - component: {fileID: 819221654}
   - component: {fileID: 819221653}
   - component: {fileID: 819221652}
-  - component: {fileID: 819221651}
+  - component: {fileID: 819221657}
+  - component: {fileID: 819221646}
+  - component: {fileID: 819221658}
   - component: {fileID: 819221656}
   m_Layer: 7
   m_Name: Player
@@ -713,6 +691,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroController
   cameraTransform: {fileID: 322753745}
+  primaryAttack: {fileID: 11400000, guid: 2efc0a745f0712d4fb8d9cdeceb686d6, type: 2}
+  heavyAttack: {fileID: 11400000, guid: fe72844cd7994934ea2b22e0a3f22651, type: 2}
 --- !u!136 &819221647
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -754,19 +734,6 @@ Transform:
   - {fileID: 226873376}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &819221651
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 819221645}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95e4bf858eb186c4992bd85c484ce05a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroController
-  cameraTransform: {fileID: 322753745}
 --- !u!114 &819221652
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -847,6 +814,35 @@ MonoBehaviour:
   logTransitions: 1
   locomotionState: 
   actionState: 
+--- !u!114 &819221657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 819221645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20f65dd268723714a87e012dd4b553d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeroAnimationController
+  animator: {fileID: 0}
+  layerFadeInTime: 0.08
+  layerFadeOutTime: 0.12
+  movementDampTime: 0.06
+  velocityDeadZone: 0.05
+--- !u!114 &819221658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 819221645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80f86d40ccb956e4884c947bc24eb5b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeroCombatDebugger
 --- !u!1 &865090857
 GameObject:
   m_ObjectHideFlags: 0
@@ -1138,6 +1134,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Ch03_nonPBR
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 2296dabaedc0ead418f0029319dfe5f2, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 332aaefcae7fb96478957f02d73d9f27, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 2296dabaedc0ead418f0029319dfe5f2, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 2296dabaedc0ead418f0029319dfe5f2, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1152,7 +1160,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1153425474}
-  - component: {fileID: 1153425475}
   m_Layer: 7
   m_Name: GroundCheck
   m_TagString: Untagged
@@ -1175,19 +1182,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 819221650}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1153425475
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1153425473}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0437a7451eb28ef428ed04d978ba4b3d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroGroundDetector
-  groundCheck: {fileID: 1153425474}
 --- !u!1 &1663802836
 GameObject:
   m_ObjectHideFlags: 0
