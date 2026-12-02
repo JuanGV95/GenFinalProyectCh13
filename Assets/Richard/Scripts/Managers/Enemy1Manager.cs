@@ -11,9 +11,6 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
     public static bool enemyAlert {get;set;} 
     public int enemyLife {get;set;} 
 
-    //public static Enemy1Manager instance; // Created and static instance reference for this class
-
-    //private GameObject floor; // surface where the npc will move
     Collider floorCollider; //collider form the floor
     private NavMeshAgent agent;// to add navmesh by coding
     private const int divided = 2;// Const to divide bounds
@@ -132,16 +129,18 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
         if (attackingDistance < 5f )
         {
             StartAttack();    
-            StartCoroutine(ReduceEnemyLife(1));
+            
             //Test purposes
             //float currentEnemyLife = enemyLife;
             //the damage will only occure if the distan is fewer than 2 units
             if (attackingDistance<3f && PlayerDamage.instance.GetLife()>=0)
             {
+                StartCoroutine(ReduceEnemyLife(1));
                 currentEnemyLife--;
                 //this spot is for running attack animation
                 animator.SetBool("CanAttack",true);
                 //just to test how the lifebar goes down
+
                 PlayerDamage.instance.setDamage(enemyAttack);
                 healthbar.HealthBarFill(enemyLife,currentEnemyLife);
             }
@@ -185,7 +184,7 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
         return Vector3.Distance(GetPlayerPosition(),agent.transform.position);
     }
 
-    private void  SetFinalPosition(Vector3 finalposition) //To set a Random final position
+    public void  SetFinalPosition(Vector3 finalposition) //To set a Random final position
     {
         this.finalPosition = finalposition;
         // to set first destination
@@ -197,7 +196,6 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
         if (enemyLife < 1)
         {
             animator.SetBool("Death",true);
-            StartCoroutine(ReduceEnemyLife(2));
             gameObject.SetActive(false);
         }
     
