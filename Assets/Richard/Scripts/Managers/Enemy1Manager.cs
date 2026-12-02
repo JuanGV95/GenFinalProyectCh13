@@ -8,7 +8,7 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
     public  Vector3 enemyPosition {get;set;} 
     public int enemyDamage {get;set;} 
     public int enemyAttack {get;set;} 
-    public static bool enemyAlert {get;set;} 
+    public bool enemyAlert {get;set;} 
     public int enemyLife {get;set;} 
 
     Collider floorCollider; //collider form the floor
@@ -27,7 +27,13 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
     private HealthBar healthbar;
 
 
-     float currentEnemyLife;
+    float currentEnemyLife;
+
+    /*public float leftRangeX;
+    public float rightRangeX;
+    
+    public float leftRangeZ;
+    public float rightRangeZ;*/
 
     void Awake()
     {
@@ -62,7 +68,7 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
     {
        EnemyState();
        DetectingZone();
-       IsDead();
+       //IsDead();
     }
     
 
@@ -75,7 +81,7 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
     
   
     //Function to set a random range Between bounds
-    private Vector3 setRandomMove()
+    /*private Vector3 setRandomMove()
     {
         //Initial variables to get surface limits
         float x = (floorCollider.bounds.size.x-1)/divided;
@@ -83,6 +89,15 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
         //Random variables to  move agent over the surface
         float xPoint = Random.Range(-x,x);
         float zPoint = Random.Range(-z,z);
+        return new Vector3(xPoint,0.58f,zPoint);
+    }*/
+
+
+    private Vector3 setRandomMove()
+    {
+         //Random variables to  move agent over the surface
+        float xPoint = Random.Range(AlertManager.instance.leftRangeX,AlertManager.instance.rightRangeX);
+        float zPoint = Random.Range(AlertManager.instance.leftRangeZ,AlertManager.instance.rightRangeZ);
         return new Vector3(xPoint,0.58f,zPoint);
     }
     //Funcition to wait until agent is on navmesh
@@ -130,19 +145,12 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
         {
             StartAttack();    
             
-            //Test purposes
-            //float currentEnemyLife = enemyLife;
             //the damage will only occure if the distan is fewer than 2 units
             if (attackingDistance<3f && PlayerDamage.instance.GetLife()>=0)
-            {
-                StartCoroutine(ReduceEnemyLife(1));
-                currentEnemyLife--;
+            {                
                 //this spot is for running attack animation
                 animator.SetBool("CanAttack",true);
-                //just to test how the lifebar goes down
-
                 PlayerDamage.instance.setDamage(enemyAttack);
-                healthbar.HealthBarFill(enemyLife,currentEnemyLife);
             }
             else
             {
@@ -167,11 +175,7 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
         }
     }
    
-
-    private IEnumerator ReduceEnemyLife(int mytime)//Fuctiont to wait for making damage to player
-    {
-        yield return new WaitForSeconds(mytime);
-    }
+        
 
     private Vector3 GetPlayerPosition()//Function to get the current player postion from AlertMAnager class
     {
@@ -200,6 +204,17 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
         }
     
     }
+    
+    void OnCollisionEnter(Collision other)
+    {
+        if(other.gameObject.tag == "Player")
+        {
+            enemyLife = enemyLife - 20;//aqui se puede obtener el player attack
+            //healthbar.HealthBarFill(enemyLife,currentEnemyLife);
+            IsDead();
+        }
+    }
+
 
 
 }

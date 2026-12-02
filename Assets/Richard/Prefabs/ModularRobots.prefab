@@ -609,6 +609,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 535f7955f43d9844bbc3367c53c5149e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy1Manager
+  leftRangeX: -12
+  rightRangeX: 12
+  leftRangeZ: -12
+  rightRangeZ: 12
 --- !u!23 &5921847817587328839
 MeshRenderer:
   m_ObjectHideFlags: 0

@@ -39,8 +39,22 @@ public class Enemy2Manager :  MonoBehaviour, IEnemy
     IEnumerator WaitingForSurface()
     {
         targetPosition = new Vector3(12,5,12);
+        int [] change  = {-10,10};
+        int contador = 0;
         yield return new WaitUntil(() => agent.isOnNavMesh);
         SetFinalPosition(targetPosition);
+        while (true)
+        {
+            yield return new WaitForSeconds(5);
+            targetPosition = new Vector3(change[contador],5,12);
+            SetFinalPosition(targetPosition);
+            contador++;
+            if (contador == 2)
+            {
+                contador = 0;
+            }
+        }
+        
     }
 
     public void SetFinalPosition(Vector3 targetPosition)
