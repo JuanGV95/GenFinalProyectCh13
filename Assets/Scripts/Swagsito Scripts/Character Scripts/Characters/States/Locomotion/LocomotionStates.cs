@@ -21,11 +21,11 @@ public class LocomotionStates
         Land = new LandState(context);
     }
 
-    public IState GetGroundedState(HeroInputReader input)
+    public IState GetGroundedState(HeroInputReader input, bool allowSprint)
     {
         if (input.MoveInput.sqrMagnitude < 0.0015f) return Idle;
 
-        if(input.SprintHeld) return Sprint;
+        if(allowSprint && input.SprintHeld) return Sprint;
 
         if(input.WalkHeld) return Walk;
 

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81b581f84a6c7f14c9ac180b6dfcb30d, type: 3}
+  m_Name: AD_PrimaryAttack 1
+  m_EditorClassIdentifier: Assembly-CSharp::AttackData
+  actionName: AD_PrimaryAttack 1
+  duration: 0.6
+  animationScope: 1
+  animationStatePath: Combat.Attack_01
+  animationTransitionDuration: 0.05
+  rules:
+    movementMultiplier: 1
+    allowRotation: 1
+    allowJump: 1
+    allowSprint: 1
+    allowInAir: 1
+    priority: 10
+    canBeInterrupted: 1
+  startupDuration: 0.15
+  activeDuration: 0.1
+  hitboxSlots: 3
+  damage: 15
+  knockbackForce: 0
+  comboWindow:
+    enabled: 1
+    start: 0.685
+    end: 0.9
+  cancelWindow:
+    enabled: 1
+    start: 1
+    end: 1

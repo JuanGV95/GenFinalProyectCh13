@@ -2,7 +2,7 @@ public class LandState : GroundedState
 {
     private float elapsedTime;
 
-    protected override float Speed => Input.SprintHeld ? Data.sprintSpeed : Input.WalkHeld ? Data.walkSpeed : Data.runSpeed;
+    protected override float Speed => Input.SprintHeld && Resolver.CanSprint ? Data.sprintSpeed : Input.WalkHeld ? Data.walkSpeed : Data.runSpeed;
 
     public LandState(HeroContext context)
         : base(context)
@@ -28,7 +28,7 @@ public class LandState : GroundedState
         if (elapsedTime >= Data.landingDuration)
         {
             Machine.ChangeState(
-                States.GetGroundedState(Input));
+                States.GetGroundedState(Input, Resolver.CanSprint));
         }
     }
 }

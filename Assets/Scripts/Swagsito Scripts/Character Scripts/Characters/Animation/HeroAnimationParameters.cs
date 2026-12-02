@@ -10,4 +10,8 @@ public static class HeroAnimationParameters
 
     public static readonly int Speed =
         Animator.StringToHash("Speed");
+
+    public static readonly int LocomotionPhase = Animator.StringToHash("LocomotionPhase");
+
+    public static readonly int VerticalVelocity = Animator.StringToHash("VerticalVelocity");
 }

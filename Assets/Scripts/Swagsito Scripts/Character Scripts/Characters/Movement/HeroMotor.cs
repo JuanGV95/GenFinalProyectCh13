@@ -20,6 +20,8 @@ public class HeroMotor : MonoBehaviour
 
     private bool motorEnabled = true;
 
+    private bool rotationAllowed = true;
+
     public MovementData Data => movementData;
 
     public Vector3 Velocity => rb.linearVelocity;
@@ -28,7 +30,11 @@ public class HeroMotor : MonoBehaviour
 
     public float HorizontalSpeed => Vector3.ProjectOnPlane(Velocity, Vector3.up).magnitude;
 
-    public bool IsGrounded => groundDetector.IsGrounded && Vector3.Dot(Velocity.normalized, groundDetector.GroundNormal) < 0.5f;
+    public bool IsGrounded => groundDetector.IsGrounded && Vector3.Dot(Velocity, groundDetector.GroundNormal) < 0.5f;
+
+    private float lastGroundedTime = float.NegativeInfinity;
+
+    public bool HasRecentGroundContact => IsGrounded || Time.time - lastGroundedTime < movementData.groundLossGraceTime;
 
     private void Awake()
     {
@@ -75,6 +81,11 @@ public class HeroMotor : MonoBehaviour
     public void RefreshGround()
     {
         groundDetector.CheckGround();
+
+        if(IsGrounded)
+        {
+            lastGroundedTime = Time.time;
+        }
     }
 
     public void FixedTick(float fixedDeltaTime)
@@ -82,7 +93,10 @@ public class HeroMotor : MonoBehaviour
         if (motorEnabled)
         {
             UpdateMovement(fixedDeltaTime);
-            UpdateRotation(fixedDeltaTime);
+            if (rotationAllowed)
+            {
+                UpdateRotation(fixedDeltaTime);
+            }
         }
 
         if (jumpRequested)
@@ -135,6 +149,8 @@ public class HeroMotor : MonoBehaviour
         if (!IsGrounded)
             return;
 
+        lastGroundedTime = float.NegativeInfinity;
+
         float jumpVelocity = Mathf.Sqrt( 2f * movementData.gravity * movementData.jumpHeight);
 
         float velocityChange = jumpVelocity - VerticalVelocity;
@@ -179,5 +195,10 @@ public class HeroMotor : MonoBehaviour
             desiredVelocity = Vector3.zero;
             jumpRequested = false;
         }
+    }
+
+    public void SetRotationAllowed(bool value)
+    {
+        rotationAllowed = value;
     }
 }

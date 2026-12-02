@@ -12,7 +12,7 @@ public abstract class AirborneState : LocomotionState
 
     protected void UpdateAirMovement()
     {
-        float speed = Input.SprintHeld ? Data.sprintSpeed : Data.runSpeed;
+        float speed = Input.SprintHeld && Resolver.CanSprint ? Data.sprintSpeed : Data.runSpeed;
 
         Move(speed);
     }

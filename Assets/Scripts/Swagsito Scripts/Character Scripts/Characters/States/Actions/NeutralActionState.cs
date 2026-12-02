@@ -1,18 +1,14 @@
 using UnityEngine;
+using static UnityEditor.VersionControl.Asset;
 
-public class NeutralActionState : HeroState
+public class NeutralActionState : ActionState
 {
-    public NeutralActionState(HeroContext context) : base(context, context.ActionsMachine)
+    public NeutralActionState(HeroContext context) : base(context)
     {
     }
 
-    public override void EnterState()
+    public override void Tick(float deltaTime)
     {
-        Debug.Log("El personaje entra un estado neutral");
-    }
-
-    public override void ExitState()
-    {
-        Debug.Log("El personaje sale del estado neutral");
+        Resolver.TryHandleActionInput();
     }
 }
