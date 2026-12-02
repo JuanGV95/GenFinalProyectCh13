@@ -8,14 +8,4 @@ public class IdleState : GroundedState
         : base(context)
     {
     }
-
-    public override void EnterState()
-    {
-        Debug.Log("Entrando a Idle State");
-    }
-
-    public override void ExitState()
-    {
-        Debug.Log("Saliendo de Idle State");
-    }
 }

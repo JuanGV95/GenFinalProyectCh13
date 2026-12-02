@@ -17,7 +17,7 @@ public abstract class GroundedState : LocomotionState
         if (TryAirborneTransition())
             return;
 
-        IState nextState = States.GetGroundedState(Input);
+        IState nextState = States.GetGroundedState(Input, Resolver.CanSprint);
 
         if (nextState != this)
         {
@@ -30,15 +30,14 @@ public abstract class GroundedState : LocomotionState
 
     protected bool TryAirborneTransition()
     {
-        if (!Motor.IsGrounded)
-        {
-            Machine.ChangeState(States.Fall);
-            return true;
-        }
-
-        if (Input.JumpPressed && Motor.TryJump())
+        if (Resolver.CanJump && Input.JumpPressed && Motor.TryJump())
         {
             Machine.ChangeState(States.Jump);
+            return true;
+        }
+        if (!Motor.HasRecentGroundContact)
+        {
+            Machine.ChangeState(States.Fall);
             return true;
         }
 

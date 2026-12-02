@@ -3,22 +3,23 @@ using UnityEngine;
 
 public class StateMachine
 {
+
     public IState CurrentState { get; private set; }
 
     public event Action<IState, IState> OnStateChanged;
 
     public void ChangeState(IState newState)
     {
-        if(newState == null)
+        if (newState == null)
         {
-            throw new ArgumentNullException(nameof(newState));           
+            throw new ArgumentNullException(nameof(newState));
         }
 
         if (CurrentState == newState) return;
-        
+
         IState previousState = CurrentState;
 
-        CurrentState?.ExitState();      
+        CurrentState?.ExitState();
         CurrentState = newState;
         CurrentState.EnterState();
         OnStateChanged?.Invoke(previousState, CurrentState);

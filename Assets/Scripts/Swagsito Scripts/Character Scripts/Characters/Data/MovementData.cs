@@ -8,6 +8,7 @@ public class MovementData : ScriptableObject
     [Min(0f)] public float runSpeed = 5f;
     [Min(0f)] public float sprintSpeed = 8f;
 
+
     [Header("Responsiveness")]
     [Min(0f)] public float acceleration = 35f;
     [Min(0f)] public float deceleration = 45f;
@@ -20,6 +21,9 @@ public class MovementData : ScriptableObject
 
     [Range(0f, 1f)]
     public float airControl = 0.6f;
+
+    [Header("Ground Stability")]
+    [Min(0f)] public float groundLossGraceTime = 0.10f;
 
     [Header("Landing")]
     [Min(0f)] public float landingDuration = 0.12f;
