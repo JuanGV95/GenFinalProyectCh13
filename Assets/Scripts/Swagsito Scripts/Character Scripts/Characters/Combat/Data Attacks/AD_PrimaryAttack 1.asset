@@ -27,8 +27,9 @@ MonoBehaviour:
     canBeInterrupted: 1
   startupDuration: 0.15
   activeDuration: 0.1
-  hitboxSlots: 2
+  hitboxSlots: 3
   damage: 15
+  knockbackForce: 0
   comboWindow:
     enabled: 1
     start: 0.685

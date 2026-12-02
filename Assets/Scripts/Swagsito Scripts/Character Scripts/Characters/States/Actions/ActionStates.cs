@@ -6,12 +6,16 @@ public class ActionStates
 
     public AttackState HeavyAttack { get; }
 
-    public ActionStates(HeroContext context, ComboData primaryAttack, AttackData heavyAttack)
+    public DefenseState Defense { get; }
+
+    public ActionStates(HeroContext context, ComboData primaryAttack, AttackData heavyAttack, DefenseData defense)
     {
         Neutral = new NeutralActionState(context);
 
         PrimaryAttack = new ComboState(context, primaryAttack);
 
         HeavyAttack = new AttackState(context, heavyAttack);
+
+        Defense = new DefenseState(context, defense);
     }
 }

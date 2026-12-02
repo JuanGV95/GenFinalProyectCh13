@@ -13,7 +13,7 @@ public class HeroContext
     public Transform CameraTransform { get; }
     public StateMachine LocomotionMachine{ get; }
     public StateMachine ActionsMachine { get; }
-    public HeroContext(HeroController hero, HeroInputReader input, HeroMotor motor, HeroAnimationController animController, Transform cameraTransform, StateMachine locomotionMachine, StateMachine actionsMachine, ComboData primaryCombo, AttackData heavyAttack, float inputBufferDuration)
+    public HeroContext(HeroController hero, HeroInputReader input, HeroMotor motor, HeroAnimationController animController, Transform cameraTransform, StateMachine locomotionMachine, StateMachine actionsMachine, ComboData primaryCombo, AttackData heavyAttack, DefenseData defense, float inputBufferDuration)
     {
         Hero = hero;
         Input = input;
@@ -23,7 +23,7 @@ public class HeroContext
         LocomotionMachine = locomotionMachine;
         ActionsMachine = actionsMachine;
 
-        ActionStates = new ActionStates(this, primaryCombo, heavyAttack);
+        ActionStates = new ActionStates(this, primaryCombo, heavyAttack, defense);
         LocomotionStates = new LocomotionStates(this);
 
         InputBuffer = new InputBuffer(inputBufferDuration);

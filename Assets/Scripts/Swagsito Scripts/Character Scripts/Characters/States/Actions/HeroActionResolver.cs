@@ -54,22 +54,20 @@ public class HeroActionResolver
     {
         ActionState primary = context.ActionStates.PrimaryAttack;
         ActionState heavy = context.ActionStates.HeavyAttack;
+        ActionState defense = context.ActionStates.Defense;
 
         bool canStartPrimary = Buffer.HasInput(BufferedInput.PrimaryAttack) && CanStartAction(primary);
 
         bool canStartHeavy = Buffer.HasInput(BufferedInput.HeavyAttack) && CanStartAction(heavy);
 
-        if (canStartPrimary && canStartHeavy)
-        {
-            if (heavy.Rules.priority >= primary.Rules.priority)
-            {
-                return TryStartBufferedAction(BufferedInput.HeavyAttack, heavy);
-            }
+        bool canStartDefense = context.Input.DefenseHeld && CanStartAction(defense);
 
-            return TryStartBufferedAction(BufferedInput.PrimaryAttack, primary);
+        if (canStartDefense && (!canStartPrimary || defense.Rules.priority >= primary.Rules.priority) && (!canStartHeavy || defense.Rules.priority >= heavy.Rules.priority))
+        {
+            return TryStartAction(defense);
         }
 
-        if (canStartHeavy)
+        if (canStartHeavy && (!canStartPrimary || heavy.Rules.priority >= primary.Rules.priority))
         {
             return TryStartBufferedAction(BufferedInput.HeavyAttack, heavy);
         }
