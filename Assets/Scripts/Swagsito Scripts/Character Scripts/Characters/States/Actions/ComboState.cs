@@ -3,7 +3,6 @@ public class ComboState : AttackState
     private readonly ComboData comboData;
 
     private int currentAttackIndex;
-    private bool nextAttackRequested;
 
     public int CurrentAttackIndex => currentAttackIndex;
 
@@ -20,36 +19,27 @@ public class ComboState : AttackState
 
     public override void EnterState()
     {
-        ResetCombo();
+        currentAttackIndex = 0;
 
         base.EnterState();
     }
 
-    public override void Tick(float deltaTime)
+    protected override bool TryContinueAttack()
     {
-        if (CurrentPhase == AttackPhase.Recovery &&
-            Input.AttackPressed &&
-            NextAttack != null)
+        if (!IsComboWindowOpen)
+            return false;
+
+        if (!Resolver.CanStartInEnvironment(NextAttack))
+            return false;
+
+        if (!Context.InputBuffer.TryConsume(BufferedInput.PrimaryAttack))
         {
-            nextAttackRequested = true;
+            return false;
         }
 
-        base.Tick(deltaTime);
-    }
+        AdvanceCombo();
 
-    protected override void OnAttackCompleted()
-    {
-        if (Resolver.TryHandleActionInput())
-            return;
-
-        if (nextAttackRequested &&
-            Resolver.CanStartInEnvironment(NextAttack))
-        {
-            AdvanceCombo();
-            return;
-        }
-
-        base.OnAttackCompleted();
+        return true;
     }
 
     private void AdvanceCombo()
@@ -57,7 +47,6 @@ public class ComboState : AttackState
         base.ExitState();
 
         currentAttackIndex++;
-        nextAttackRequested = false;
 
         base.EnterState();
     }
@@ -66,12 +55,6 @@ public class ComboState : AttackState
     {
         base.ExitState();
 
-        ResetCombo();
-    }
-
-    private void ResetCombo()
-    {
         currentAttackIndex = 0;
-        nextAttackRequested = false;
     }
 }

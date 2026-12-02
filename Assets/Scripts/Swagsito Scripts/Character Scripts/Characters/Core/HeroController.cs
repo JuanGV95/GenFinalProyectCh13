@@ -19,6 +19,10 @@ public class HeroController : MonoBehaviour
 
     [SerializeField] private AttackData heavyAttack;
 
+    [Header("Input Buffer")]
+
+    [SerializeField, Min(0f)] private float inputBufferDuration = 0.2f;
+
     public HeroContext Context { get; private set; }
 
     private void Awake()
@@ -31,7 +35,7 @@ public class HeroController : MonoBehaviour
         LocomotionMachine = new StateMachine();
         ActionsMachine = new StateMachine();
 
-        Context = new HeroContext(this, input, motor, animationController, cameraTransform, LocomotionMachine, ActionsMachine, primaryAttack, heavyAttack);
+        Context = new HeroContext(this, input, motor, animationController, cameraTransform, LocomotionMachine, ActionsMachine, primaryAttack, heavyAttack, inputBufferDuration);
     }
 
     private void Start()
@@ -49,12 +53,13 @@ public class HeroController : MonoBehaviour
     {
         float deltaTime = Time.deltaTime;
 
+        RegisterBufferedInputs();
+
         ActionsMachine.Tick(deltaTime);
         LocomotionMachine.Tick(deltaTime);
 
         animationController.Tick(deltaTime);
     }
-
     private void FixedUpdate()
     {
         float fixedDeltaTime = Time.fixedDeltaTime;
@@ -68,5 +73,18 @@ public class HeroController : MonoBehaviour
 
         motor.FixedTick(fixedDeltaTime);
     }
+    private void RegisterBufferedInputs()
+    {
+        if (input.AttackPressed)
+        {
+            Context.InputBuffer.Register(
+                BufferedInput.PrimaryAttack);
+        }
 
+        if (input.Ability1Pressed)
+        {
+            Context.InputBuffer.Register(
+                BufferedInput.HeavyAttack);
+        }
+    }
 }

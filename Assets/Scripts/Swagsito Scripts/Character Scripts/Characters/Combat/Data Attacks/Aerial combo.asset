@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Aerial combo
   m_EditorClassIdentifier: Assembly-CSharp::ComboData
   attacks:
-  - {fileID: 11400000, guid: 2efc0a745f0712d4fb8d9cdeceb686d6, type: 2}
+  - {fileID: 11400000, guid: 0b4427d8cc22ff94c82e69b0bc4fccb2, type: 2}
+  - {fileID: 11400000, guid: fe72844cd7994934ea2b22e0a3f22651, type: 2}

@@ -27,4 +27,13 @@ MonoBehaviour:
     canBeInterrupted: 1
   startupDuration: 0.15
   activeDuration: 0.1
+  hitboxSlots: 2
   damage: 15
+  comboWindow:
+    enabled: 1
+    start: 0.685
+    end: 0.9
+  cancelWindow:
+    enabled: 1
+    start: 1
+    end: 1

@@ -12,9 +12,8 @@ public class AttackData : ActionData
     public float activeDuration = 0.1f;
 
     [Header("Combat")]
-
-    [Min(0f)]
-    public float damage = 10f;
+    public HitboxSlot hitboxSlots = HitboxSlot.RightHand;
+    [Min(0f)] public float damage = 10f;
 
     public float TotalDuration => Mathf.Max(0.01f, duration);
 
@@ -23,4 +22,18 @@ public class AttackData : ActionData
     public float ActiveDuration => Mathf.Clamp(activeDuration, 0f, TotalDuration - StartupDuration);
 
     public float RecoveryDuration => TotalDuration - StartupDuration - ActiveDuration;
+
+    [Header("Action Windows")]
+
+    public ActionWindow comboWindow = new ActionWindow
+    {
+        start = 0.55f,
+        end = 0.90f
+    };
+
+    public ActionWindow cancelWindow = new ActionWindow
+    {
+        start = 0.60f,
+        end = 1f
+    };
 }

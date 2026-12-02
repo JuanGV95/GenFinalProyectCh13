@@ -1,12 +1,16 @@
 using System;
+using UnityEngine;
 
 public class AttackState : ActionState
 {
     private readonly AttackData attackData;
-
     private float elapsedTime;
     private bool animationStarted;
 
+    public float NormalizedTime => IsConfigured ? Mathf.Clamp01(elapsedTime / Attack.TotalDuration) : 0f;
+    public bool IsComboWindowOpen => animationStarted && Attack.comboWindow != null && Attack.comboWindow.IsOpen(NormalizedTime);
+
+    public bool IsCancelWindowOpen => animationStarted && Attack.cancelWindow != null && Attack.cancelWindow.IsOpen(NormalizedTime);
     public override ActionData Data => Attack;
 
     public virtual AttackData Attack => attackData;
@@ -49,13 +53,14 @@ public class AttackState : ActionState
 
         UpdateAttackPhase();
 
+        if (Resolver.TryHandleActionInput()) return;
+
+        if (TryContinueAttack()) return;
+
         if (elapsedTime >= Attack.TotalDuration)
         {
             OnAttackCompleted();
-            return;
         }
-
-        Resolver.TryHandleActionInput();
     }
 
     private void UpdateAttackPhase()
@@ -100,5 +105,9 @@ public class AttackState : ActionState
 
         animationStarted = false;
         elapsedTime = 0f;
+    }
+    protected virtual bool TryContinueAttack()
+    {
+        return false;
     }
 }

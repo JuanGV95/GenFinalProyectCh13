@@ -3,7 +3,7 @@ using UnityEngine;
 public class HeroActionResolver
 {
     private readonly HeroContext context;
-
+    private InputBuffer Buffer => context.InputBuffer;
     public HeroActionResolver(HeroContext context)
     {
         this.context = context;
@@ -35,6 +35,8 @@ public class HeroActionResolver
         if (!CurrentRules.canBeInterrupted)
             return false;
 
+        if (CurrentAction is AttackState attack && !attack.IsComboWindowOpen) return false;
+
         return nextAction.Rules.priority > CurrentRules.priority;
     }
 
@@ -50,25 +52,47 @@ public class HeroActionResolver
 
     public bool TryHandleActionInput()
     {
-        ActionState primary = context.Input.AttackPressed ? context.ActionStates.PrimaryAttack : null;
+        ActionState primary = context.ActionStates.PrimaryAttack;
+        ActionState heavy = context.ActionStates.HeavyAttack;
 
-        ActionState heavy = context.Input.Ability1Pressed ? context.ActionStates.HeavyAttack : null;
+        bool canStartPrimary = Buffer.HasInput(BufferedInput.PrimaryAttack) && CanStartAction(primary);
 
-        bool canStartPrimary = CanStartAction(primary);
-        bool canStartHeavy = CanStartAction(heavy);
+        bool canStartHeavy = Buffer.HasInput(BufferedInput.HeavyAttack) && CanStartAction(heavy);
 
         if (canStartPrimary && canStartHeavy)
         {
-            return TryStartAction(heavy.Rules.priority >= primary.Rules.priority ? heavy : primary);
+            if (heavy.Rules.priority >= primary.Rules.priority)
+            {
+                return TryStartBufferedAction(BufferedInput.HeavyAttack, heavy);
+            }
+
+            return TryStartBufferedAction(BufferedInput.PrimaryAttack, primary);
         }
 
         if (canStartHeavy)
-            return TryStartAction(heavy);
+        {
+            return TryStartBufferedAction(BufferedInput.HeavyAttack, heavy);
+        }
 
         if (canStartPrimary)
-            return TryStartAction(primary);
+        {
+            return TryStartBufferedAction(BufferedInput.PrimaryAttack, primary);
+        }
 
         return false;
+    }
+
+    private bool TryStartBufferedAction(BufferedInput input, ActionState action)
+    {
+        if (!CanStartAction(action))
+            return false;
+
+        if (!Buffer.TryConsume(input))
+            return false;
+
+        context.ActionsMachine.ChangeState(action);
+
+        return true;
     }
 
     public bool CanStartInEnvironment(ActionData action)
