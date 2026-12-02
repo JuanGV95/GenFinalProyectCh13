@@ -6,7 +6,6 @@ TagManager:
   tags:
   - Floor
   - Piso
-  tags: []
   layers:
   - Default
   - TransparentFX
@@ -17,8 +16,8 @@ TagManager:
   - Ground
   - Player
   - Enviroment
-  - 
-  - 
+  - Hitbox
+  - HurtBox
   - 
   - 
   - 
