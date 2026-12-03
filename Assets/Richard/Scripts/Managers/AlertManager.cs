@@ -8,7 +8,12 @@ public class AlertManager : MonoBehaviour
     private Vector3 playerPositon;// To know where the player is
     private Vector3 watchingPointPosition; //to know where the whacher is
     public static AlertManager instance;
-    private int radioDeAlerta = 2;
+    public int radioDeAlerta = 2;
+    public float leftRangeX ;
+    public float rightRangeX ;
+    
+    public float leftRangeZ ;
+    public float rightRangeZ = 10;
     void Awake()
     {
         instance = this;
@@ -17,21 +22,33 @@ public class AlertManager : MonoBehaviour
     {
         //get watchingPoint Position
         watchingPointPosition = watchingPoint.transform.position;
+        leftRangeX = -10;
+        rightRangeX = 10;
+        leftRangeZ = -10;
+        rightRangeZ = 10;
     }
 
     // Update is called once per frame
     void Update()
     {
+        watchingPointPosition = watchingPoint.transform.position;
         //Get player position
         playerPositon = player.transform.position;
         if (Vector3.Distance(playerPositon, watchingPointPosition) < radioDeAlerta)
         {
-            Enemy1Manager.instance.SetAlert(true);
+            //Enemy1Manager.instance.SetAlert(true);
+           Enemy1Manager.enemyAlert = true;
+           
         }
     }
 
     public Vector3 GetPlayerPosition()
     {
         return playerPositon;
+    }
+
+    public Vector3 GetWatchingPointPosition()
+    {
+        return  watchingPointPosition;
     }
 }
