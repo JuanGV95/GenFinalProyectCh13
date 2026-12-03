@@ -30,7 +30,8 @@ public class DatosMision
 
 // Pantalla de Selección de misión (escena SeleccionMision).
 // Tres contratos repetibles y la misión de acto, que se abre con reputación.
-// Izquierda / derecha (A/D, flechas, cruceta o stick) cambia de tarjeta; ENTER, A o un clic despliega.
+// Izquierda / derecha (A/D, flechas, cruceta o stick) o el mouse seleccionan una tarjeta (NO despliegan).
+// Solo el botón DESPLEGAR de la tarjeta seleccionada despliega (clic, ENTER o botón A).
 // ESC o B vuelve al menú principal. Q / E muestran que los demás actos siguen cerrados.
 public class SeleccionMision : MonoBehaviour
 {
@@ -89,12 +90,18 @@ public class SeleccionMision : MonoBehaviour
 
         // Si un clic en un espacio vacío o en un botón de la barra inferior quita la selección,
         // se recupera la última tarjeta (así el teclado y el mando nunca se quedan sin foco).
+        // El botón DESPLEGAR cuenta como parte de su tarjeta.
         EventSystem es = EventSystem.current;
         if (es != null && tarjetas != null && tarjetas.Length > 0)
         {
             GameObject actual = es.currentSelectedGameObject;
-            if (actual == null || actual.GetComponent<TarjetaMision>() == null)
+            if (actual == null || actual.GetComponentInParent<TarjetaMision>() == null)
                 es.SetSelectedGameObject(tarjetas[Mathf.Clamp(seleccionada, 0, tarjetas.Length - 1)].gameObject);
+
+            // ENTER / botón A con una tarjeta seleccionada presiona su botón DESPLEGAR.
+            actual = es.currentSelectedGameObject;
+            TarjetaMision tarjeta = actual != null ? actual.GetComponent<TarjetaMision>() : null;
+            if (tarjeta != null && EntradaUI.Confirmar()) tarjeta.Confirmar();
         }
 
         if (avisoHasta > 0f && Time.unscaledTime > avisoHasta)
@@ -120,7 +127,7 @@ public class SeleccionMision : MonoBehaviour
 
     public void Notificar(int indice) => seleccionada = indice;
 
-    // Lo llama el On Click () de cada tarjeta (ENTER, botón A o clic).
+    // Lo llama el botón DESPLEGAR de cada tarjeta (a través de TarjetaMision.PresionarDesplegar).
     public void Desplegar(int indice)
     {
         if (misiones == null || indice < 0 || indice >= misiones.Length) return;

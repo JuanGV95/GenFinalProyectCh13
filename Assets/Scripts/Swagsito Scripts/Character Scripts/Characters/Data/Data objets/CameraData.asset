@@ -20,7 +20,7 @@ MonoBehaviour:
   minPitch: -60
   maxPitch: 70
   initialPitch: 10
-  distance: 10
+  distance: 5
   shoulderOffset: 0.65
   verticalOffset: 0.15
   followSmoothTime: 0.2

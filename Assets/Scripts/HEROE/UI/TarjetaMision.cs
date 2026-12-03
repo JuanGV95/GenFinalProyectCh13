@@ -4,8 +4,10 @@ using UnityEngine.EventSystems;
 using TMPro;
 
 // Una tarjeta de la Selección de misión (va junto al Button de la tarjeta).
-// El Button cambia el fondo al seleccionarla (Sprite Swap: borde rojo y sombra);
-// este script sube la tarjeta, muestra el botón DESPLEGAR y escribe sus datos.
+// El Button de la tarjeta SOLO la selecciona (Sprite Swap: borde rojo y sombra); su On Click () va vacío.
+// Desplegar únicamente ocurre con el botón DESPLEGAR (un Button hijo cuyo On Click () llama a
+// PresionarDesplegar) o con ENTER / botón A, que presionan ese mismo botón.
+// Este script sube la tarjeta, muestra el botón DESPLEGAR y escribe sus datos.
 // La misma clase sirve para la misión de acto (usa además la barra de reputación y el candado).
 [RequireComponent(typeof(Button))]
 public class TarjetaMision : MonoBehaviour, ISelectHandler, IPointerEnterHandler
@@ -24,6 +26,7 @@ public class TarjetaMision : MonoBehaviour, ISelectHandler, IPointerEnterHandler
     public TextMeshProUGUI costo;
     public TextMeshProUGUI estado;
     public Image[] dificultad;
+    [Tooltip("Objeto del botón DESPLEGAR (con su componente Button). Solo se muestra en la tarjeta seleccionada.")]
     public GameObject botonDesplegar;
 
     [Header("Solo misión de acto")]
@@ -53,8 +56,7 @@ public class TarjetaMision : MonoBehaviour, ISelectHandler, IPointerEnterHandler
 
     void Update()
     {
-        EventSystem es = EventSystem.current;
-        bool activa = es != null && es.currentSelectedGameObject == gameObject;
+        bool activa = EstaActiva();
 
         bool mostrarBoton = activa && disponible;
         if (botonDesplegar != null && botonDesplegar.activeSelf != mostrarBoton) botonDesplegar.SetActive(mostrarBoton);
@@ -66,6 +68,32 @@ public class TarjetaMision : MonoBehaviour, ISelectHandler, IPointerEnterHandler
             p.y = Mathf.Lerp(p.y, yBase + (activa ? subida : 0f), t);
             cuerpo.anchoredPosition = p;
         }
+    }
+
+    // La tarjeta sigue activa si está seleccionada ella o algo dentro de ella (su botón DESPLEGAR).
+    bool EstaActiva()
+    {
+        EventSystem es = EventSystem.current;
+        if (es == null || es.currentSelectedGameObject == null) return false;
+        GameObject actual = es.currentSelectedGameObject;
+        return actual == gameObject || actual.transform.IsChildOf(transform);
+    }
+
+    // On Click () del botón DESPLEGAR.
+    public void PresionarDesplegar()
+    {
+        if (seleccion != null) seleccion.Desplegar(indice);
+        // Si no se pudo desplegar (falta reputación, fondos...), la selección vuelve a la tarjeta.
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(gameObject);
+    }
+
+    // ENTER / botón A con la tarjeta seleccionada: presiona su botón DESPLEGAR.
+    // Si la misión no está disponible, el botón no se muestra y solo aparece el aviso del motivo.
+    public void Confirmar()
+    {
+        Button b = botonDesplegar != null ? botonDesplegar.GetComponent<Button>() : null;
+        if (disponible && b != null && b.interactable) b.onClick.Invoke();
+        else if (seleccion != null) seleccion.Desplegar(indice);
     }
 
     public void Mostrar(DatosMision d, bool esDisponible, int reputacionActual)

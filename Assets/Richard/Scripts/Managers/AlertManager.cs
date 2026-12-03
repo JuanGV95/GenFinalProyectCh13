@@ -17,15 +17,17 @@ public class AlertManager : MonoBehaviour
     void Awake()
     {
         instance = this;
+
+        //get watchingPoint Position
+        watchingPointPosition = watchingPoint.transform.position;
+        leftRangeX = -50;
+        rightRangeX = 50;
+        leftRangeZ = -50;
+        rightRangeZ = 50;
     }
     void Start()
     {
-        //get watchingPoint Position
-        watchingPointPosition = watchingPoint.transform.position;
-        leftRangeX = -10;
-        rightRangeX = 10;
-        leftRangeZ = -10;
-        rightRangeZ = 10;
+      
     }
 
     // Update is called once per frame
