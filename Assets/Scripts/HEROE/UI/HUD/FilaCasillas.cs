@@ -53,6 +53,30 @@ public class FilaCasillas : MonoBehaviour
         if (valor != null) valor.text = $"{llenas}/{casillas.Length}";
     }
 
+    // Ajusta cuántas casillas se ven (por ejemplo, según los rehenes que haya en la escena).
+    // Si faltan, copia la última; si sobran, las oculta.
+    public void DefinirTotal(int total)
+    {
+        if (total < 1) return;
+        Transform raiz = contenedor != null ? contenedor : transform;
+        var todas = new System.Collections.Generic.List<Image>();
+        for (int i = 0; i < raiz.childCount; i++)
+        {
+            Image img = raiz.GetChild(i).GetComponent<Image>();
+            if (img != null) todas.Add(img);
+        }
+        if (todas.Count == 0) return;
+        while (todas.Count < total)
+        {
+            Image copia = Instantiate(todas[todas.Count - 1], raiz);
+            copia.name = "Casilla" + (todas.Count + 1);
+            todas.Add(copia);
+        }
+        for (int i = 0; i < todas.Count; i++) todas[i].gameObject.SetActive(i < total);
+        casillas = todas.GetRange(0, total).ToArray();
+        Mostrar(llenas);
+    }
+
     public void Sumar(int cantidad = 1) => Mostrar(llenas + cantidad);
     public void Restar(int cantidad = 1) => Mostrar(llenas - cantidad);
 }

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3353581203787172348}
   - component: {fileID: 2636944054051283695}
   m_Layer: 0
-  m_Name: PolyShape
+  m_Name: PolyShape (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -34,7 +34,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6589453909098448993}
+  m_Father: {fileID: 2087095974515918084}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5486588154825773923
 MonoBehaviour:
@@ -579,6 +579,7 @@ Transform:
   - {fileID: 2685173709645799386}
   - {fileID: 6751645445177110297}
   - {fileID: 1056128005470287885}
+  - {fileID: 6775659425761174792}
   m_Father: {fileID: 6589453909098448993}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1389189427228518964
@@ -737,7 +738,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2087095974515918084}
-  - {fileID: 6775659425761174792}
   - {fileID: 838950341896474149}
   m_Father: {fileID: 6978571005743968026}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

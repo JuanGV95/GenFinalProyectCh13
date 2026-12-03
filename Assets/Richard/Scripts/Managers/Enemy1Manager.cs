@@ -29,6 +29,57 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
 
     float currentEnemyLife;
 
+    [Header("Patrulla")]
+    [Tooltip("Habitación donde patrulla. La asigna el SpawnerZona al crearlo.")]
+    public ZonaPatrulla zona;
+    private bool esperando; // evita lanzar la espera varias veces seguidas
+    private bool estabaEnAlerta;
+    [Tooltip("Distancia a la que ve al jugador. Si lo ve, alerta a toda su habitación.")]
+    public float radioVision = 8f;
+    [Tooltip("Capas que tapan la vista (paredes). Vacío = Enviroment.")]
+    public LayerMask obstaculosVision;
+    [Tooltip("Segundos que espera en cada punto de patrulla (mínimo y máximo, al azar).")]
+    public float esperaMinima = 1.5f;
+    public float esperaMaxima = 4f;
+
+    public void AsignarZona(ZonaPatrulla nuevaZona)
+    {
+        zona = nuevaZona;
+    }
+
+    // Ve al jugador si está en su habitación, a menos de radioVision y sin pared en medio.
+    // Si lo ve, alerta a toda la habitación; mientras alguno lo siga viendo, la alerta se renueva.
+    private void Vigilar()
+    {
+        if (zona == null || !zona.JugadorDentro || zona.Jugador == null) return;
+        if (PuedeVer(zona.Jugador)) zona.Alertar();
+    }
+
+    private bool PuedeVer(Transform jugador)
+    {
+        Vector3 ojos = transform.position + Vector3.up * 1.2f;
+        Vector3 objetivo = jugador.position + Vector3.up * 1f;
+        if (Vector3.Distance(ojos, objetivo) > radioVision) return false;
+        return !Physics.Linecast(ojos, objetivo, obstaculosVision, QueryTriggerInteraction.Ignore);
+    }
+
+    // Al terminar la alerta, se olvida del jugador y va a un punto nuevo de patrulla.
+    private void VolverAPatrullar()
+    {
+        if (coroutine != null) StopCoroutine(coroutine);
+        esperando = false;
+        SetFinalPosition(setRandomMove());
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = new Color(1f, 0.85f, 0.2f, 0.6f);
+        Gizmos.DrawWireSphere(transform.position, radioVision);
+    }
+
+    // Alerta de su habitación; sin zona usa la alerta global de antes.
+    private bool EnAlerta => zona != null ? zona.Alerta : enemyAlert;
+
     /*public float leftRangeX;
     public float rightRangeX;
     
@@ -42,6 +93,7 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
         animator = gameObject.GetComponent<Animator>();
         //It depends on floor tag
         floorCollider = GameObject.FindGameObjectWithTag("Ground").GetComponent<Collider>();
+        if (obstaculosVision.value == 0) obstaculosVision = LayerMask.GetMask("Enviroment");
         
         //instance = this; // proving features to make all methods 
         
@@ -66,6 +118,7 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
     // Update is called once per frame
     void Update()
     {
+       Vigilar();
        EnemyState();
        DetectingZone();
        //IsDead();
@@ -95,10 +148,9 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
 
     private Vector3 setRandomMove()
     {
-         //Random variables to  move agent over the surface
-        float xPoint = Random.Range(AlertManager.instance.leftRangeX,AlertManager.instance.rightRangeX);
-        float zPoint = Random.Range(AlertManager.instance.leftRangeZ,AlertManager.instance.rightRangeZ);
-        return new Vector3(xPoint,0.58f,zPoint);
+        // Punto al azar dentro de su habitación (ya ajustado a la NavMesh)
+        if (zona != null) return zona.PuntoAleatorio(transform.position);
+        return transform.position;
     }
     //Funcition to wait until agent is on navmesh
     private IEnumerator WaitingForSurface()
@@ -109,9 +161,11 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
 
     private IEnumerator WaitingEnemy()
     {
-        yield return new WaitForSeconds(3f);
+        esperando = true;
+        yield return new WaitForSeconds(Random.Range(esperaMinima, esperaMaxima));
+        esperando = false;
         //Created new random final point
-        SetFinalPosition(setRandomMove());
+        if (!EnAlerta) SetFinalPosition(setRandomMove());
     }
     
 
@@ -119,7 +173,7 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
     public void PlayerArrived()
     {
         float distancia = Vector3.Distance(finalPosition,agent.transform.position);
-        if (!agent.pathPending && distancia < 2f && agent.velocity.sqrMagnitude < 0.01f)
+        if (!esperando && !agent.pathPending && distancia < 2f && agent.velocity.sqrMagnitude < 0.01f)
         {
             coroutine = StartCoroutine(WaitingEnemy());
         }
@@ -139,6 +193,7 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
       public void DetectingZone()
     {
         //get postition
+        if (!EnAlerta) { animator.SetBool("CanAttack", false); return; }
         float attackingDistance = GetDistance();
         //to modify new position
         if (attackingDistance < 5f )
@@ -146,11 +201,11 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
             StartAttack();    
             
             //the damage will only occure if the distan is fewer than 2 units
-            if (attackingDistance<3f && PlayerDamage.instance.GetLife()>=0)
+            if (attackingDistance<3f) //&& PlayerDamage.instance.GetLife()>=0)
             {                
                 //this spot is for running attack animation
                 animator.SetBool("CanAttack",true);
-                PlayerDamage.instance.setDamage(enemyAttack);
+                //PlayerDamage.instance.setDamage(enemyAttack);
             }
             else
             {
@@ -165,7 +220,11 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
 
     private void EnemyState()
     {   //to detect when to change
-        if (enemyAlert)
+        bool alerta = EnAlerta;
+        if (estabaEnAlerta && !alerta) VolverAPatrullar();
+        estabaEnAlerta = alerta;
+
+        if (alerta)
         {
             StartAttack();
         }
@@ -179,7 +238,9 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
 
     private Vector3 GetPlayerPosition()//Function to get the current player postion from AlertMAnager class
     {
-        return AlertManager.instance.GetPlayerPosition(); 
+ 
+        if (zona != null && zona.Jugador != null) return zona.Jugador.position;
+        return AlertManager.instance != null ? AlertManager.instance.GetPlayerPosition() : transform.position;
            
     }
 
@@ -200,7 +261,8 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
         if (enemyLife < 1)
         {
             animator.SetBool("Death",true);
-            gameObject.SetActive(false);
+            //gameObject.SetActive(false);
+            Destroy(gameObject);
         }
     
     }

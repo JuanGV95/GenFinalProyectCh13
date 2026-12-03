@@ -2697,7 +2697,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: GUSTAVO ADOLFO PARRA CASTRO
+  m_text: GUSTAVO ADOLFO PARRA CASTRO?????
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5f75d0760fff1cc4292b3d1abc874f58, type: 2}
   m_sharedMaterial: {fileID: -3439134735356133797, guid: 5f75d0760fff1cc4292b3d1abc874f58, type: 2}

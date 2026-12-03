@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class SpawnMananager : MonoBehaviour
 {
+    public GameObject watchingPoint;
     public GameObject enemies;
     private bool control = true;
 
@@ -29,8 +30,8 @@ public class SpawnMananager : MonoBehaviour
             for (int i = 0; i<5; i++)
             {
                 //Instantiate(enemies,enemies.transform.position,enemies.transform.rotation); 
-                Instantiate(enemies,AlertManager.instance.GetWatchingPointPosition(),enemies.transform.rotation);   
-                yield return new WaitForSeconds(1); 
+                Instantiate(enemies,watchingPoint.transform.position,enemies.transform.rotation);   
+                yield return new WaitForSeconds(2.5f); 
             }
             control = true;
         }

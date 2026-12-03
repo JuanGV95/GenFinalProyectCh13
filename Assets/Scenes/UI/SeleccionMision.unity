@@ -11191,7 +11191,7 @@ MonoBehaviour:
   - id: laboratorios-alfa
     nombre: LABORATORIOS ALFA
     detalle: "Infiltraci\xF3n y rescate de cient\xEDficos."
-    escena: EscenaSprint1
+    escena: Level_01
     imagen: {fileID: 0}
     pago: 400
     reputacion: 40

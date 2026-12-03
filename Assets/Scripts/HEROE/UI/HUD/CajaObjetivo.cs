@@ -12,4 +12,5 @@ public class CajaObjetivo : MonoBehaviour
 
     public void MostrarObjetivo(string texto) { if (descripcion != null) descripcion.text = texto; }
     public void MostrarRehenes(int rescatados) { if (rehenes != null) rehenes.Mostrar(rescatados); }
+    public void DefinirTotalRehenes(int total) { if (rehenes != null) rehenes.DefinirTotal(total); }
 }

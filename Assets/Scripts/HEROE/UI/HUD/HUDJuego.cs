@@ -22,11 +22,24 @@ public class HUDJuego : MonoBehaviour
     [SerializeField] private CajaRadio radio;
     [Tooltip("En orden: 0 = Ataque, 1 = Dash, 2 = Tiempo bala...")]
     [SerializeField] private CajaHabilidad[] habilidades;
+    [Tooltip("Aviso de interacción: [E] LIBERAR REHÉN.")]
+    [SerializeField] private CajaAviso aviso;
+
+    [Header("Héroe")]
+    [Tooltip("Vida del héroe (HeroHealth). Vacío = se busca solo en la escena.")]
+    [SerializeField] private HealthSystem saludHeroe;
+    [Tooltip("Segundos entre la muerte del héroe y la pantalla de Derrota.")]
+    [SerializeField] private float segundosAntesDeDerrota = 1.5f;
 
     [Header("Misión")]
     [TextArea] [SerializeField] private string textoObjetivo = "Rescata a los científicos del laboratorio";
     [Tooltip("Ganar automáticamente al rescatar a todos los rehenes.")]
     [SerializeField] private bool ganarAlRescatarTodos = true;
+    [Tooltip("Ajustar las casillas de rehenes a los Rehen que haya en la escena.")]
+    [SerializeField] private bool contarRehenesDeLaEscena = true;
+
+    private object duenoAviso;
+    private bool terminada;
 
     private void Awake()
     {
@@ -36,12 +49,31 @@ public class HUDJuego : MonoBehaviour
     private void OnDestroy()
     {
         if (Instancia == this) Instancia = null;
+        if (saludHeroe != null)
+        {
+            saludHeroe.OnHealthChanged -= MostrarSalud;
+            saludHeroe.OnDeath -= AlMorirHeroe;
+        }
     }
 
     private void Start()
     {
+        // Vida del héroe -> barra de salud; muerte -> Derrota.
+        if (saludHeroe == null) saludHeroe = FindFirstObjectByType<HeroHealth>();
+        if (saludHeroe != null)
+        {
+            saludHeroe.OnHealthChanged += MostrarSalud;
+            saludHeroe.OnDeath += AlMorirHeroe;
+            MostrarSalud(saludHeroe.CurrentHealth, saludHeroe.MaxHealth);
+        }
+
         if (objetivo != null)
         {
+            if (contarRehenesDeLaEscena)
+            {
+                int enEscena = FindObjectsByType<Rehen>(FindObjectsSortMode.None).Length;
+                if (enEscena > 0) objetivo.DefinirTotalRehenes(enEscena);
+            }
             objetivo.MostrarObjetivo(textoObjetivo);
             ResultadoMision.rehenesTotales = objetivo.RehenesTotales;
             objetivo.MostrarRehenes(ResultadoMision.rehenesRescatados);
@@ -119,6 +151,22 @@ public class HUDJuego : MonoBehaviour
         }
     }
 
+    // ---------- Aviso de interacción ----------
+
+    // "dueno" es quien pide el aviso (por ejemplo un Rehen): solo él lo puede ocultar.
+    public void MostrarAviso(object dueno, string tecla, string texto)
+    {
+        duenoAviso = dueno;
+        if (aviso != null) aviso.Mostrar(tecla, texto);
+    }
+
+    public void OcultarAviso(object dueno)
+    {
+        if (duenoAviso != dueno) return;
+        duenoAviso = null;
+        if (aviso != null) aviso.Ocultar();
+    }
+
     // ---------- Radio ----------
 
     public void Radio(string texto)
@@ -130,8 +178,22 @@ public class HUDJuego : MonoBehaviour
 
     public void TerminarMision(bool gano)
     {
+        if (terminada) return;
+        terminada = true;
         if (marcador != null) marcador.Detener();
         ResultadoMision.TerminarMision(gano);
+    }
+
+    private void AlMorirHeroe(DamageInfo info)
+    {
+        if (marcador != null) marcador.Detener();
+        StartCoroutine(DerrotaConEspera());
+    }
+
+    private System.Collections.IEnumerator DerrotaConEspera()
+    {
+        yield return new WaitForSeconds(segundosAntesDeDerrota);
+        TerminarMision(false);
     }
 
     // ---------- Pruebas desde el Inspector (clic derecho sobre el componente) ----------
