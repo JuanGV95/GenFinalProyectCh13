@@ -8,7 +8,7 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
     public  Vector3 enemyPosition {get;set;} 
     public int enemyDamage {get;set;} 
     public int enemyAttack {get;set;} 
-    public bool enemyAlert {get;set;} 
+    public static bool enemyAlert {get;set;} 
     public int enemyLife {get;set;} 
 
     Collider floorCollider; //collider form the floor
@@ -41,7 +41,7 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
         //Referencin animatior
         animator = gameObject.GetComponent<Animator>();
         //It depends on floor tag
-        floorCollider = GameObject.FindGameObjectWithTag("Piso").GetComponent<Collider>();
+        floorCollider = GameObject.FindGameObjectWithTag("Ground").GetComponent<Collider>();
         
         //instance = this; // proving features to make all methods 
         
