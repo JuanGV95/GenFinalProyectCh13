@@ -48,6 +48,7 @@ public class CombateEnemigo : MonoBehaviour, IDamageable
         propio = GetComponent<CombatTarget>();
         animator = GetComponent<Animator>();
         barra = GetComponentInChildren<HealthBar>();
+        if (barra != null) EstiloBarraEnemigo.Aplicar(barra.slider);
         escalaOriginal = transform.localScale;
         AplicarTamano(1f);
     }

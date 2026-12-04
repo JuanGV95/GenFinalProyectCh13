@@ -10,7 +10,10 @@ using UnityEngine.InputSystem.UI;
 // así que basta con arrastrar el prefab a cualquier escena de nivel.
 // - ESC o Start abre y cierra la pausa (detiene el tiempo con Time.timeScale = 0).
 // - CONTINUAR, REINICIAR MISIÓN y SALIR A MISIONES se conectan en el On Click () de cada botón.
+//   REINICIAR y SALIR preguntan antes "¿Estás seguro?" (VentanaConfirmacion), si está asignada.
 // - El panel de la derecha muestra los contadores de ResultadoMision y el tiempo de la misión.
+// - Mientras está en pausa se apagan los controles del héroe (HeroInputReader), para que el clic
+//   en un botón no sea un ataque ni B (volver) un esquive. Al continuar se vuelven a prender.
 public class PanelPausa : MonoBehaviour
 {
     [SerializeField] GameObject contenido;
@@ -24,6 +27,12 @@ public class PanelPausa : MonoBehaviour
     [SerializeField] TextMeshProUGUI tiempo;
     [SerializeField] TextMeshProUGUI agente;
 
+    [Tooltip("Ventana \"¿Estás seguro?\" para REINICIAR y SALIR. Vacío = actúan sin preguntar.")]
+    [SerializeField] VentanaConfirmacion confirmacion;
+
+    [Tooltip("Panel de Configuración dentro de la pausa (copia del de MainMenu). Vacío = sin opción CONFIGURACIÓN.")]
+    [SerializeField] PanelConfiguracion configuracion;
+
     [Tooltip("Escena a la que lleva SALIR A MISIONES.")]
     [SerializeField] string escenaSalir = ResultadoMision.ESCENA_SELECCION;
 
@@ -32,7 +41,9 @@ public class PanelPausa : MonoBehaviour
 
     public static bool EnPausa { get; private set; }
 
+    readonly System.Collections.Generic.List<HeroInputReader> controlesApagados = new System.Collections.Generic.List<HeroInputReader>();
     CursorLockMode cursorAntes;
+    int cuadroCierreConfig = -1;
     bool cursorVisibleAntes;
 
     public void Configurar(GameObject cont, TextMeshProUGUI tit, TextMeshProUGUI reh, TextMeshProUGUI cib,
@@ -45,6 +56,11 @@ public class PanelPausa : MonoBehaviour
     void Awake()
     {
         if (contenido != null) contenido.SetActive(false);
+        if (configuracion != null)
+        {
+            configuracion.gameObject.SetActive(false);
+            configuracion.alVolver.AddListener(CerrarConfiguracion);
+        }
         EnPausa = false;
         AsegurarEventSystem();
         ClicUI.Conectar(transform, "AyudaContinuar", Reanudar);
@@ -60,6 +76,16 @@ public class PanelPausa : MonoBehaviour
 
     void Update()
     {
+        // Con Configuración abierta, ese panel maneja las teclas (ESC vuelve a la pausa).
+        // En el cuadro en que se cierra con ESC tampoco se reanuda.
+        if (configuracion != null && (configuracion.gameObject.activeSelf || cuadroCierreConfig == Time.frameCount)) return;
+
+        // Con la ventana de confirmación abierta (o recién cerrada con ESC), ESC no reanuda.
+        if (confirmacion != null && (confirmacion.Abierta || confirmacion.CuadroCierre == Time.frameCount))
+        {
+            if (EnPausa) ActualizarEstado();
+            return;
+        }
         if (EntradaUI.Pausa())
         {
             if (EnPausa) Reanudar();
@@ -78,8 +104,10 @@ public class PanelPausa : MonoBehaviour
         Cursor.visible = true;
         Time.timeScale = 0f;
         AudioListener.pause = true;
+        ApagarControlesHeroe();
         ActualizarEstado();
         if (contenido != null) contenido.SetActive(true);
+        Sonidos.Reproducir(Sonidos.PAUSA);
         alPausar?.Invoke();
     }
 
@@ -87,25 +115,72 @@ public class PanelPausa : MonoBehaviour
     {
         if (!EnPausa) return;
         EnPausa = false;
+        if (configuracion != null) configuracion.gameObject.SetActive(false);
         if (contenido != null) contenido.SetActive(false);
+        Sonidos.Reproducir(Sonidos.CERRAR_PANEL);
         Time.timeScale = 1f;
         AudioListener.pause = false;
+        PrenderControlesHeroe();
         Cursor.lockState = cursorAntes;
         Cursor.visible = cursorVisibleAntes;
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         alReanudar?.Invoke();
     }
 
+    // On Click () de CONFIGURACIÓN: abre el mismo panel del menú principal sin salir de la misión.
+    public void AbrirConfiguracion()
+    {
+        if (configuracion == null || !EnPausa) return;
+        if (contenido != null) contenido.SetActive(false);
+        configuracion.gameObject.SetActive(true);
+        Sonidos.Reproducir(Sonidos.ABRIR_PANEL);
+    }
+
+    // Lo llama el panel de Configuración al volver (ESC / B / [ESC] VOLVER).
+    void CerrarConfiguracion()
+    {
+        if (configuracion != null) configuracion.gameObject.SetActive(false);
+        cuadroCierreConfig = Time.frameCount;
+        if (EnPausa && contenido != null) contenido.SetActive(true);
+    }
+
     public void ReiniciarMision()
+    {
+        if (confirmacion == null) { Reiniciar(); return; }
+        confirmacion.Mostrar("¿REINICIAR LA MISIÓN?",
+            "Empiezas de nuevo y se pierde el progreso de esta corrida.", "REINICIAR", Reiniciar);
+    }
+
+    public void SalirDeLaMision()
+    {
+        if (confirmacion == null) { Salir(); return; }
+        confirmacion.Mostrar("¿SALIR DE LA MISIÓN?",
+            "Vuelves a la Selección de misión y se pierde el progreso de esta corrida.", "SALIR", Salir);
+    }
+
+    void Reiniciar()
     {
         EnPausa = false;
         ResultadoMision.RepetirMision();
     }
 
-    public void SalirDeLaMision()
+    void Salir()
     {
         EnPausa = false;
         ResultadoMision.IrA(escenaSalir);
+    }
+
+    void ApagarControlesHeroe()
+    {
+        controlesApagados.Clear();
+        foreach (HeroInputReader h in Object.FindObjectsByType<HeroInputReader>(FindObjectsSortMode.None))
+            if (h.enabled) { h.enabled = false; controlesApagados.Add(h); }
+    }
+
+    void PrenderControlesHeroe()
+    {
+        foreach (HeroInputReader h in controlesApagados) if (h != null) h.enabled = true;
+        controlesApagados.Clear();
     }
 
     void ActualizarEstado()

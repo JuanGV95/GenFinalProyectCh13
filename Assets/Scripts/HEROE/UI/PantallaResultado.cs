@@ -60,6 +60,7 @@ public class PantallaResultado : MonoBehaviour
         ClicUI.Conectar(transform, "AyudaRepetir", Repetir);
         ClicUI.Conectar(transform, "AyudaVolver", Volver);
         Mostrar();
+        Sonidos.Reproducir(esVictoria ? Sonidos.COMPLETADA : Sonidos.FALLIDA, true);
     }
 
     void Update()

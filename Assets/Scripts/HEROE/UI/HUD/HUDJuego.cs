@@ -46,9 +46,15 @@ public class HUDJuego : MonoBehaviour
         Instancia = this;
     }
 
+    // Salas de Richard (ZonaPatrulla): solo se escucha su evento, no se cambia nada.
+    private ZonaPatrulla[] zonas;
+
+    private void AlertaEnSala() => Sonidos.Reproducir(Sonidos.ALERTA);
+
     private void OnDestroy()
     {
         if (Instancia == this) Instancia = null;
+        if (zonas != null) foreach (ZonaPatrulla z in zonas) if (z != null) z.AlPrimeraAlerta -= AlertaEnSala;
         if (saludHeroe != null)
         {
             saludHeroe.OnHealthChanged -= MostrarSalud;
@@ -58,6 +64,9 @@ public class HUDJuego : MonoBehaviour
 
     private void Start()
     {
+        zonas = FindObjectsByType<ZonaPatrulla>(FindObjectsSortMode.None);
+        foreach (ZonaPatrulla z in zonas) z.AlPrimeraAlerta += AlertaEnSala;
+
         // Vida del héroe -> barra de salud; muerte -> Derrota.
         if (saludHeroe == null) saludHeroe = FindFirstObjectByType<HeroHealth>();
         if (saludHeroe != null)
@@ -98,6 +107,7 @@ public class HUDJuego : MonoBehaviour
 
     public void RescatarRehen()
     {
+        Sonidos.Reproducir(Sonidos.RESCATADO);
         ResultadoMision.rehenesRescatados++;
         if (objetivo != null) objetivo.MostrarRehenes(ResultadoMision.rehenesRescatados);
 
@@ -129,7 +139,7 @@ public class HUDJuego : MonoBehaviour
         if (habilidades == null || indice < 0 || indice >= habilidades.Length || habilidades[indice] == null) return true;
 
         CajaHabilidad h = habilidades[indice];
-        if (!h.Lista || Progreso.Viales < h.CostoViales) return false;
+        if (!h.Lista || Progreso.Viales < h.CostoViales) { Sonidos.Reproducir(Sonidos.HABILIDAD_RECARGANDO); return false; }
 
         h.Usar();
         if (h.CostoViales > 0)
@@ -156,6 +166,7 @@ public class HUDJuego : MonoBehaviour
     // "dueno" es quien pide el aviso (por ejemplo un Rehen): solo él lo puede ocultar.
     public void MostrarAviso(object dueno, string tecla, string texto)
     {
+        if (duenoAviso == null) Sonidos.Reproducir(Sonidos.AVISO);
         duenoAviso = dueno;
         if (aviso != null) aviso.Mostrar(tecla, texto);
     }

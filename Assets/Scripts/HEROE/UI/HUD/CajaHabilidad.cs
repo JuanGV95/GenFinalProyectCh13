@@ -43,6 +43,7 @@ public class CajaHabilidad : MonoBehaviour
         if (restante <= 0f) return;
         restante -= Time.deltaTime;
         MostrarRecarga();
+        if (restante <= 0f) Sonidos.Reproducir(Sonidos.HABILIDAD_LISTA);
     }
 
     // Empieza la recarga. Devuelve false si todavía estaba recargando.

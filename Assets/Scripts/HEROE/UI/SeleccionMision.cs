@@ -147,6 +147,7 @@ public class SeleccionMision : MonoBehaviour
         Progreso.Fondos -= d.costo;
         Progreso.Viales -= d.costoViales;
         ResultadoMision.Preparar(d.id, d.nombre, d.escena, d.pago, d.reputacion);
+        Sonidos.Reproducir(Sonidos.DESPLEGAR);
         SceneManager.LoadScene(d.escena);
     }
 
@@ -156,10 +157,15 @@ public class SeleccionMision : MonoBehaviour
     // Para el On Click () de [Q] / [E] y [Q/E] PESTAÑA.
     public void AvisarActos() => Avisar(avisoActos);
 
-    public void Volver() => ResultadoMision.IrA(escenaVolver);
+    public void Volver()
+    {
+        Sonidos.Reproducir(Sonidos.VOLVER);
+        ResultadoMision.IrA(escenaVolver);
+    }
 
     void Avisar(string texto)
     {
+        Sonidos.Reproducir(Sonidos.BLOQUEADA); // todos los avisos de esta pantalla son "no se puede"
         if (aviso == null) return;
         aviso.text = texto;
         avisoHasta = Time.unscaledTime + 3f;

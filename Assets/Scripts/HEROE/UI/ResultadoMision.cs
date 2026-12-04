@@ -83,6 +83,7 @@ public static class ResultadoMision
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
+        Sonidos.Suave(Sonidos.TRANSICION);
         SceneManager.LoadScene(escena);
     }
 }

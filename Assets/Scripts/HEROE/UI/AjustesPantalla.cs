@@ -1,52 +1,116 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-// Aplica los ajustes de pantalla: modo de pantalla y resolución.
-// El volumen NO va aquí: los Sliders de volumen se conectan al Audio Mixer desde su
-// On Value Changed. Subtítulos e idioma se conectan desde "alCambiarValor" de su fila.
-// Al iniciar el juego, aplica lo que el jugador dejó guardado la vez anterior.
+// Aplica los ajustes de GRÁFICOS guardados: resolución y modo de pantalla.
+// Lo llama Ajustes al iniciar el juego y al GUARDAR.
 // En la versión web (WebGL) la resolución la decide la ventana del navegador:
-// ahí no se cambia la resolución y "modo de pantalla" solo activa o quita la pantalla completa.
+// ahí no se cambia la resolución y el modo de pantalla solo activa o quita la pantalla completa.
+// En el Editor no se toca la ventana, para no desarmar el Game view (se prueba en una build).
+//
+// (El componente que había en la escena puede quedarse: sus métodos ahora solo dejan el cambio pendiente.)
 public class AjustesPantalla : MonoBehaviour
 {
-    static readonly Vector2Int[] Resoluciones =
+    public static readonly string[] Modos = { "PANTALLA COMPLETA", "SIN BORDES", "VENTANA" };
+    static readonly FullScreenMode[] modosUnity =
     {
-        new Vector2Int(1920, 1080),
-        new Vector2Int(1600, 900),
-        new Vector2Int(1280, 720),
+        FullScreenMode.ExclusiveFullScreen,
+        FullScreenMode.FullScreenWindow,
+        FullScreenMode.Windowed,
     };
 
-    static readonly FullScreenMode[] Modos =
-    {
-        FullScreenMode.ExclusiveFullScreen, // PANTALLA COMPLETA
-        FullScreenMode.FullScreenWindow,    // SIN BORDES
-        FullScreenMode.Windowed,            // VENTANA
-    };
+    public static bool EsWeb => Application.platform == RuntimePlatform.WebGLPlayer;
 
-    // Fila "MODO DE PANTALLA" (0 completa, 1 sin bordes, 2 ventana)
-    public void ModoPantalla(float i)
+    // ---------- listas para los Dropdown ----------
+    static List<Vector2Int> resoluciones;
+
+    // Resoluciones del monitor (sin repetir, de mayor a menor). Si el monitor no informa ninguna,
+    // se usan 1920x1080, 1600x900 y 1280x720.
+    public static List<Vector2Int> Resoluciones
     {
-        int modo = Mathf.Clamp((int)i, 0, Modos.Length - 1);
-        if (EsWeb) { Screen.fullScreen = modo != 2; return; }
-        Screen.fullScreenMode = Modos[modo];
+        get
+        {
+            if (resoluciones != null) return resoluciones;
+            resoluciones = new List<Vector2Int>();
+            foreach (Resolution r in Screen.resolutions)
+            {
+                Vector2Int v = new Vector2Int(r.width, r.height);
+                if (v.x >= 1024 && !resoluciones.Contains(v)) resoluciones.Add(v);
+            }
+            if (resoluciones.Count == 0)
+            {
+                resoluciones.Add(new Vector2Int(1920, 1080));
+                resoluciones.Add(new Vector2Int(1600, 900));
+                resoluciones.Add(new Vector2Int(1280, 720));
+            }
+            resoluciones.Sort((a, b) => (b.x * b.y).CompareTo(a.x * a.y));
+            return resoluciones;
+        }
     }
 
-    // Fila "RESOLUCIÓN" (0 1920x1080, 1 1600x900, 2 1280x720)
-    public void Resolucion(float i)
+    public static string[] OpcionesResolucion()
     {
-        if (EsWeb) return; // en el navegador manda el tamaño de la ventana
-        Vector2Int r = Resoluciones[Mathf.Clamp((int)i, 0, Resoluciones.Length - 1)];
-        Screen.SetResolution(r.x, r.y, Screen.fullScreenMode);
+        List<Vector2Int> l = Resoluciones;
+        string[] o = new string[l.Count];
+        for (int i = 0; i < l.Count; i++) o[i] = l[i].x + " X " + l[i].y;
+        return o;
     }
 
-    static bool EsWeb => Application.platform == RuntimePlatform.WebGLPlayer;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    static void AplicarGuardados()
+    // El ajuste guarda -1 = "la del monitor": se traduce a su posición en la lista.
+    public static int IndiceResolucion(float valor)
     {
-        if (Application.isEditor || EsWeb) return; // en el Editor y en la web no se cambia la ventana
-        if (!PlayerPrefs.HasKey("heroe.modo_pantalla") && !PlayerPrefs.HasKey("heroe.resolucion")) return;
-        FullScreenMode modo = Modos[Mathf.Clamp((int)PlayerPrefs.GetFloat("heroe.modo_pantalla", 0f), 0, Modos.Length - 1)];
-        Vector2Int r = Resoluciones[Mathf.Clamp((int)PlayerPrefs.GetFloat("heroe.resolucion", 0f), 0, Resoluciones.Length - 1)];
-        Screen.SetResolution(r.x, r.y, modo);
+        List<Vector2Int> l = Resoluciones;
+        int i = Mathf.RoundToInt(valor);
+        if (i >= 0 && i < l.Count) return i;
+        Vector2Int actual = new Vector2Int(Screen.currentResolution.width, Screen.currentResolution.height);
+        int j = l.IndexOf(actual);
+        return j >= 0 ? j : 0;
     }
+
+    // Resolución real del monitor (no la de la ventana del juego).
+    public static Vector2Int Nativa
+    {
+        get
+        {
+            int w = Display.main != null ? Display.main.systemWidth : Screen.currentResolution.width;
+            int h = Display.main != null ? Display.main.systemHeight : Screen.currentResolution.height;
+            return new Vector2Int(w, h);
+        }
+    }
+
+    public static bool SinBordes(float modo) => Mathf.RoundToInt(modo) == 1;
+
+    public static float ModoActual()
+    {
+        switch (Screen.fullScreenMode)
+        {
+            case FullScreenMode.ExclusiveFullScreen: return 0f;
+            case FullScreenMode.Windowed: return 2f;
+            default: return 1f;
+        }
+    }
+
+    // ---------- aplicar ----------
+    public static void Aplicar()
+    {
+        if (Application.isEditor) return;
+        // Si el jugador nunca tocó la pantalla, se respeta como arrancó el juego.
+        if (!Ajustes.EsGuardado(Ajustes.MODO_PANTALLA) && !Ajustes.EsGuardado(Ajustes.RESOLUCION)) return;
+
+        int modo = Mathf.Clamp(Mathf.RoundToInt(Ajustes.Guardado(Ajustes.MODO_PANTALLA)), 0, modosUnity.Length - 1);
+        if (EsWeb)
+        {
+            Screen.fullScreen = modo != 2;
+            return;
+        }
+
+        // SIN BORDES siempre usa la resolución nativa del monitor: si se escala una resolución menor,
+        // Windows estira la imagen y los colores se ven lavados o raros.
+        Vector2Int r = modo == 1 ? Nativa : Resoluciones[IndiceResolucion(Ajustes.Guardado(Ajustes.RESOLUCION))];
+        if (Screen.width != r.x || Screen.height != r.y || Screen.fullScreenMode != modosUnity[modo])
+            Screen.SetResolution(r.x, r.y, modosUnity[modo]);
+    }
+
+    // ---------- compatibilidad con la escena anterior ----------
+    public void ModoPantalla(float i) => Ajustes.Fijar(Ajustes.MODO_PANTALLA, i);
+    public void Resolucion(float i) => Ajustes.Fijar(Ajustes.RESOLUCION, i);
 }

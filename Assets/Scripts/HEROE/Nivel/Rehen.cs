@@ -82,7 +82,7 @@ public class Rehen : MonoBehaviour
         return (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
             || (Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame);
 #else
-        return Input.GetKeyDown(KeyCode.E);
+        return Input.GetKeyDown(KeyCode.F);
 #endif
     }
 
