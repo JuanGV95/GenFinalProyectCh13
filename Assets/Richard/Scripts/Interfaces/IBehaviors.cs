@@ -2,7 +2,7 @@ using UnityEngine;
 
 public interface IBehaviors
 {
-    void StartAttack();
+    void StartAttack(bool alert);
     void StartDetecting();
     void StartMoving();
     void StartGettingDamage();
