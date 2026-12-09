@@ -17,8 +17,8 @@ public class ObjetoMultable : MonoBehaviour, IDamageable
 {
     [Tooltip("Dinero que se descuenta al romperlo.")]
     [SerializeField, Min(0)] int multa = 75;
-    [Tooltip("Daño necesario para romperlo. 1 = se rompe de un golpe.")]
-    [SerializeField, Min(0.01f)] float resistencia = 1f;
+    [Tooltip("Golpes de Maya necesarios para romperlo. Los anteriores solo lo sacuden.")]
+    [SerializeField, Min(1)] int golpesParaRomper = 2;
 
     [Header("Cómo se rompe")]
     [Tooltip("Versión rota (empieza oculta). Vacío = el objeto sale volando.")]
@@ -42,25 +42,35 @@ public class ObjetoMultable : MonoBehaviour, IDamageable
     static float ultimoComentario = -100f;
     const float PAUSA_COMENTARIOS = 10f;
 
-    float vida;
+    int golpes;
+    float ultimoGolpe = -10f;
     bool roto;
+    // Un mismo ataque solo cuenta una vez aunque toque el objeto con más de un hitbox.
+    const float ENTRE_GOLPES = 0.15f;
 
     public bool IsAlive => !roto;
     public int Multa => multa;
 
-    public void Configurar(int dinero) { multa = dinero; }
+    public int GolpesParaRomper => golpesParaRomper;
+
+    public void Configurar(int dinero, int golpesNecesarios)
+    {
+        multa = dinero;
+        golpesParaRomper = Mathf.Max(1, golpesNecesarios);
+    }
 
     void Awake()
     {
-        vida = resistencia;
         if (versionRota != null) versionRota.SetActive(false);
     }
 
     public bool TakeDamage(DamageInfo info)
     {
         if (roto || info.Amount <= 0f) return false;
-        vida -= info.Amount;
-        if (vida > 0f) { StartCoroutine(Sacudir()); return true; }
+        if (Time.time - ultimoGolpe < ENTRE_GOLPES) return true;
+        ultimoGolpe = Time.time;
+        golpes++;
+        if (golpes < golpesParaRomper) { StartCoroutine(Sacudir()); return true; }
         Romper(info);
         return true;
     }

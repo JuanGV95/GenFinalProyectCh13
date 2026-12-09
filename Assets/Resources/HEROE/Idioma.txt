@@ -220,3 +220,28 @@ PENALIZACIÓN DE TIEMPO  {0}	TIME PENALTY  {0}
 MULTA DE ${0} DEDUCIDA DEL SUELDO	${0} FINE DEDUCTED FROM YOUR PAYCHECK
 SIN MULTA. PERO QUEDA EN TU EXPEDIENTE	NO FINE. BUT IT STAYS ON YOUR RECORD
 {0} / {1} para abrir el Acto II	{0} / {1} to unlock Act II
+
+# Radio de la Coordinadora durante la misión (RadioCoordinadora, MensajeRadio)
+Agente, entra, saca a los científicos y no rompas nada que no puedas pagar.	Agent, get in, get the scientists out and don't break anything you can't pay for.
+Uno fuera. Sigue así y quizá cobres completo.	One out. Keep it up and you might get paid in full.
+Queda uno. No lo arruines ahora.	One left. Don't blow it now.
+Te vieron. Ahora sí, cuidado con la mercancía.	They spotted you. Now really, mind the merchandise.
+Alarma activada. El seguro no cubre tu torpeza.	Alarm triggered. Insurance doesn't cover clumsiness.
+Tu salud está en rojo. Usa un vial de Gen H.	Your health is in the red. Use a Gen H vial.
+Gen H aplicado. Va por cuenta de tu sueldo.	Gen H applied. It comes out of your paycheck.
+Ese era tu último vial de Gen H.	That was your last Gen H vial.
+No te quedan viales. Aguanta como puedas.	You're out of vials. Hang in there.
+Estás entero. El Gen H no se desperdicia.	You're in one piece. Gen H is not to be wasted.
+Escribe aquí lo que dice la Coordinadora.	Write what the Coordinator says here.
+
+# Selección de misión: tarjetas y pestañas de actos
+RECOMPENSA DEL CONTRATO	CONTRACT REWARD
+MEJOR / COMPLETADO	BEST / COMPLETED
+EL ACTO III SE ABRE AL TERMINAR EL ACTO II.	ACT III UNLOCKS WHEN YOU FINISH ACT II.
+LAS MISIONES REJUGABLES SE ABREN AL TERMINAR EL ACTO I.	REPLAYABLE MISSIONS UNLOCK WHEN YOU FINISH ACT I.
+ESTE ACTO ESTARÁ DISPONIBLE PRONTO.	THIS ACT WILL BE AVAILABLE SOON.
+ESTE ACTO TODAVÍA ESTÁ CERRADO.	THIS ACT IS STILL LOCKED.
+
+# Reposición de viales al terminar la misión (PantallaResultado)
+VIALES REPUESTOS  {0}	VIALS RESTOCKED  {0}
+REPOSICIÓN DE VIALES: ${0} DEDUCIDA DEL SUELDO	VIAL RESTOCK: ${0} DEDUCTED FROM YOUR PAYCHECK

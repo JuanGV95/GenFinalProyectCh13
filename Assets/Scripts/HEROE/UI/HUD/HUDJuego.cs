@@ -11,6 +11,7 @@ using UnityEngine;
 //   HUDJuego.Instancia.SumarDanos(50);
 //   if (HUDJuego.Instancia.UsarHabilidad(2)) { /* activar tiempo bala */ }
 //   HUDJuego.Instancia.Radio("Ese ciborg tiene seguro. Tú no.");
+//   HUDJuego.Instancia.ActualizarViales();   // después de cambiar Progreso.Viales
 public class HUDJuego : MonoBehaviour
 {
     public static HUDJuego Instancia { get; private set; }
@@ -41,9 +42,15 @@ public class HUDJuego : MonoBehaviour
     private object duenoAviso;
     private bool terminada;
 
+    // Lo escucha RadioCoordinadora: (rescatados, totales).
+    public static event System.Action<int, int> AlRescatarRehen;
+
     private void Awake()
     {
         Instancia = this;
+        // Vial de Gen H (H / cruceta arriba) y comentarios de la Coordinadora.
+        if (FindFirstObjectByType<InyectorGenH>() == null) gameObject.AddComponent<InyectorGenH>();
+        if (FindFirstObjectByType<RadioCoordinadora>() == null) gameObject.AddComponent<RadioCoordinadora>();
     }
 
     // Salas de Richard (ZonaPatrulla): solo se escucha su evento, no se cambia nada.
@@ -110,6 +117,7 @@ public class HUDJuego : MonoBehaviour
         Sonidos.Reproducir(Sonidos.RESCATADO);
         ResultadoMision.rehenesRescatados++;
         if (objetivo != null) objetivo.MostrarRehenes(ResultadoMision.rehenesRescatados);
+        AlRescatarRehen?.Invoke(ResultadoMision.rehenesRescatados, ResultadoMision.rehenesTotales);
 
         if (ganarAlRescatarTodos && ResultadoMision.rehenesTotales > 0 &&
             ResultadoMision.rehenesRescatados >= ResultadoMision.rehenesTotales)
@@ -146,10 +154,16 @@ public class HUDJuego : MonoBehaviour
         {
             Progreso.Viales -= h.CostoViales;
             ResultadoMision.vialesUsados += h.CostoViales;
-            if (agente != null) agente.MostrarViales(Progreso.Viales);
-            ActualizarHabilidades();
+            ActualizarViales();
         }
         return true;
+    }
+
+    // Casillas de viales y bloqueo de habilidades según los viales que quedan.
+    public void ActualizarViales()
+    {
+        if (agente != null) agente.MostrarViales(Progreso.Viales);
+        ActualizarHabilidades();
     }
 
     private void ActualizarHabilidades()
@@ -185,6 +199,11 @@ public class HUDJuego : MonoBehaviour
         if (radio != null) radio.Decir(texto);
     }
 
+    public void Radio(string remitente, string texto)
+    {
+        if (radio != null) radio.Decir(remitente, texto);
+    }
+
     // ---------- Fin ----------
 
     public void TerminarMision(bool gano)
@@ -216,6 +235,6 @@ public class HUDJuego : MonoBehaviour
     [ContextMenu("Prueba/Usar dash")] private void PruebaDash() => UsarHabilidad(1);
     [ContextMenu("Prueba/Usar tiempo bala")] private void PruebaTiempoBala() => UsarHabilidad(2);
     [ContextMenu("Prueba/Mensaje de radio")] private void PruebaRadio() => Radio("Ese ciborg tiene seguro. Tú no. Cuidado con la mercancía.");
-    [ContextMenu("Prueba/Restaurar viales")] private void PruebaViales() { Progreso.Viales = Progreso.VialesMaximos; if (agente != null) agente.MostrarViales(Progreso.Viales); ActualizarHabilidades(); }
+    [ContextMenu("Prueba/Restaurar viales")] private void PruebaViales() { Progreso.Viales = Progreso.VialesMaximos; ActualizarViales(); }
     private float pruebaVida = 100f;
 }

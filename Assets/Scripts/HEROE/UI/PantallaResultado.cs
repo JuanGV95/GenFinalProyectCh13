@@ -36,6 +36,8 @@ public class PantallaResultado : MonoBehaviour
     [SerializeField] int segundosSinPenalizacion = 300;
     [Tooltip("Cada cuántos segundos extra se resta 1 punto.")]
     [SerializeField] int segundosPorPunto = 10;
+    [Tooltip("Lo que cuesta reponer cada vial de Gen H que falte al terminar la misión.")]
+    [SerializeField] int precioVial = 75;
     [Tooltip("Reputación que abre el Acto II (igual que la misión de acto).")]
     [SerializeField] int metaReputacion = 300;
 
@@ -92,9 +94,31 @@ public class PantallaResultado : MonoBehaviour
         int puntos = pRehenes + pCiborgs + pTiempo;
         string nota = Calificar(rescatados, totales);
 
+        int fondosGanados;
+        int repGanada = esVictoria ? ResultadoMision.reputacionPorCompletar : 0;
+        if (!ResultadoMision.aplicado)
+        {
+            // Reposición de viales: se completan hasta el máximo y se cobra cada uno que faltaba.
+            ResultadoMision.vialesRepuestos = Mathf.Max(0, Progreso.VialesMaximos - Progreso.Viales);
+            ResultadoMision.costoViales = ResultadoMision.vialesRepuestos * precioVial;
+        }
+        int cobros = ResultadoMision.danos + ResultadoMision.costoViales;
+        fondosGanados = esVictoria ? ResultadoMision.pago - cobros : -cobros;
+
+        if (!ResultadoMision.aplicado)
+        {
+            ResultadoMision.aplicado = true;
+            Progreso.Fondos += fondosGanados;
+            Progreso.Reputacion += repGanada;
+            Progreso.Viales = Progreso.VialesMaximos;
+            if (esVictoria) Progreso.RegistrarCorrida(ResultadoMision.idMision, nota);
+        }
+
         Fila(0, $"REHENES RESCATADOS  {rescatados}/{totales}", "+" + pRehenes, false);
         Fila(1, $"CIBORGS DESACTIVADOS  {ResultadoMision.ciborgsDesactivados}", "+" + pCiborgs, false);
-        Fila(2, $"VIALES DE GEN H  {ResultadoMision.vialesUsados}/{Progreso.VialesMaximos}", "0", false);
+        int repuestos = ResultadoMision.vialesRepuestos;
+        Fila(2, repuestos > 0 ? $"VIALES REPUESTOS  {repuestos} x ${precioVial}" : $"VIALES DE GEN H  {ResultadoMision.vialesUsados}/{Progreso.VialesMaximos}",
+            ResultadoMision.costoViales > 0 ? "-$" + ResultadoMision.costoViales : "$0", ResultadoMision.costoViales > 0);
         Fila(3, "DAÑOS A LA PROPIEDAD", ResultadoMision.danos > 0 ? "-$" + ResultadoMision.danos : "$0", ResultadoMision.danos > 0);
         Fila(4, $"PENALIZACIÓN DE TIEMPO  {segs / 60:00}:{segs % 60:00}", pTiempo.ToString(), pTiempo < 0);
         if (total != null) total.text = puntos.ToString();
@@ -102,22 +126,13 @@ public class PantallaResultado : MonoBehaviour
         if (agente != null) agente.text = ResultadoMision.agente;
         if (alias != null) alias.text = ResultadoMision.alias;
 
-        int fondosGanados = esVictoria ? ResultadoMision.pago - ResultadoMision.danos : -ResultadoMision.danos;
-        int repGanada = esVictoria ? ResultadoMision.reputacionPorCompletar : 0;
-
-        if (!ResultadoMision.aplicado)
-        {
-            ResultadoMision.aplicado = true;
-            Progreso.Fondos += fondosGanados;
-            Progreso.Reputacion += repGanada;
-            if (esVictoria) Progreso.RegistrarCorrida(ResultadoMision.idMision, nota);
-        }
-
         if (recompensa != null)
         {
             if (esVictoria) recompensa.text = $"+${Mathf.Max(0, fondosGanados)}  /  +{repGanada} REPUTACIÓN";
             else recompensa.text = ResultadoMision.danos > 0
-                ? $"MULTA DE ${ResultadoMision.danos} DEDUCIDA DEL SUELDO"
+                ? $"MULTA DE ${cobros} DEDUCIDA DEL SUELDO"
+                : ResultadoMision.costoViales > 0
+                ? $"REPOSICIÓN DE VIALES: ${cobros} DEDUCIDA DEL SUELDO"
                 : "SIN MULTA. PERO QUEDA EN TU EXPEDIENTE";
         }
 

@@ -32,7 +32,7 @@ public class DatosMision
 // Tres contratos repetibles y la misión de acto, que se abre con reputación.
 // Izquierda / derecha (A/D, flechas, cruceta o stick) o el mouse seleccionan una tarjeta (NO despliegan).
 // Solo el botón DESPLEGAR de la tarjeta seleccionada despliega (clic, ENTER o botón A).
-// ESC o B vuelve al menú principal. Q / E muestran que los demás actos siguen cerrados.
+// ESC o B vuelve al menú principal. Q / E (LB / RB) cambian de pestaña de acto (PestanasActos).
 public class SeleccionMision : MonoBehaviour
 {
     [SerializeField] DatosMision[] misiones;
@@ -44,6 +44,8 @@ public class SeleccionMision : MonoBehaviour
     [SerializeField] TextMeshProUGUI viales;
 
     [SerializeField] TextMeshProUGUI aviso;
+    [Tooltip("Pestañas ACTO I / II / III / REJUGABLES. Vacío = se busca en el panel.")]
+    [SerializeField] PestanasActos pestanas;
     [SerializeField] string escenaVolver = ResultadoMision.ESCENA_MENU;
     [SerializeField] string avisoActos = "EL ACTO II SE ABRE AL COMPLETAR LA MISIÓN DE ACTO.";
 
@@ -63,9 +65,18 @@ public class SeleccionMision : MonoBehaviour
         Cursor.visible = true;
         ClicUI.Conectar(transform, "AyudaVolver", Volver);
         ClicUI.Conectar(transform, "AyudaDesplegar", () => Desplegar(seleccionada));
-        ClicUI.Conectar(transform, "AyudaPestana", () => Avisar(avisoActos));
-        ClicUI.Conectar(transform, "TeclaQ", () => Avisar(avisoActos));
-        ClicUI.Conectar(transform, "TeclaE", () => Avisar(avisoActos));
+        if (pestanas == null) pestanas = GetComponentInChildren<PestanasActos>(true);
+        if (pestanas != null)
+        {
+            ClicUI.Conectar(transform, "AyudaPestana", pestanas.Siguiente);
+        }
+        else
+        {
+            // Sin el componente de pestañas (escena sin actualizar): Q / E solo avisan.
+            ClicUI.Conectar(transform, "AyudaPestana", () => Avisar(avisoActos));
+            ClicUI.Conectar(transform, "TeclaQ", () => Avisar(avisoActos));
+            ClicUI.Conectar(transform, "TeclaE", () => Avisar(avisoActos));
+        }
         if (aviso != null) aviso.text = "";
     }
 
@@ -86,7 +97,7 @@ public class SeleccionMision : MonoBehaviour
     void Update()
     {
         if (EntradaUI.Volver()) { Volver(); return; }
-        if (EntradaUI.PestanaAnterior() || EntradaUI.PestanaSiguiente()) Avisar(avisoActos);
+        if (pestanas == null && (EntradaUI.PestanaAnterior() || EntradaUI.PestanaSiguiente())) Avisar(avisoActos);
 
         // Si un clic en un espacio vacío o en un botón de la barra inferior quita la selección,
         // se recupera la última tarjeta (así el teclado y el mando nunca se quedan sin foco).
@@ -154,7 +165,7 @@ public class SeleccionMision : MonoBehaviour
     // Para el On Click () de [ENTER] DESPLEGAR en la barra inferior.
     public void DesplegarSeleccionada() => Desplegar(seleccionada);
 
-    // Para el On Click () de [Q] / [E] y [Q/E] PESTAÑA.
+    // Para el On Click () de [Q] / [E] y [Q/E] PESTAÑA si no hay PestanasActos.
     public void AvisarActos() => Avisar(avisoActos);
 
     public void Volver()
@@ -163,7 +174,7 @@ public class SeleccionMision : MonoBehaviour
         ResultadoMision.IrA(escenaVolver);
     }
 
-    void Avisar(string texto)
+    public void Avisar(string texto)
     {
         Sonidos.Reproducir(Sonidos.BLOQUEADA); // todos los avisos de esta pantalla son "no se puede"
         if (aviso == null) return;
