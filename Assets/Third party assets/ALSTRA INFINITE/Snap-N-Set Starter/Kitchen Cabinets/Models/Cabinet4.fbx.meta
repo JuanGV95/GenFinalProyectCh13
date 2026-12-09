@@ -1,7 +1,14 @@
 fileFormatVersion: 2
 guid: f1498559a583f8841bf0f7f8a2ef0346
+AssetOrigin:
+  serializedVersion: 1
+  productId: 183890
+  packageName: Kitchen Cabinets - SnapNSet Starter - Low Poly Assets
+  packageVersion: 2.0
+  assetPath: Assets/ALSTRA INFINITE/Snap-N-Set Starter/Kitchen Cabinets/Models/Cabinet4.fbx
+  uploadId: 808596
 ModelImporter:
-  serializedVersion: 22200
+  serializedVersion: 24200
   internalIDToNameTable: []
   externalObjects: {}
   materials:
@@ -16,8 +23,6 @@ ModelImporter:
     optimizeGameObjects: 0
     removeConstantScaleCurves: 0
     motionNodeName: 
-    rigImportErrors: 
-    rigImportWarnings: 
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
@@ -48,7 +53,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 0
+    generateSecondaryUV: 1
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1
@@ -58,6 +63,9 @@ ModelImporter:
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
     optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
@@ -107,10 +115,3 @@ ModelImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 183890
-  packageName: Kitchen Cabinets - SnapNSet Starter - Low Poly Assets
-  packageVersion: 2.0
-  assetPath: Assets/ALSTRA INFINITE/Snap-N-Set Starter/Kitchen Cabinets/Models/Cabinet4.fbx
-  uploadId: 808596
