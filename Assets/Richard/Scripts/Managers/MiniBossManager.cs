@@ -13,6 +13,8 @@ public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties
 
     private Coroutine StartingDetecting;
 
+    private GameObject player;
+
 
     void Awake() //Instantiate the properties of the MiniBoss when the game starts
     {
@@ -22,6 +24,7 @@ public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties
         position = transform.position;
         collider = gameObject.GetComponentInChildren<SphereCollider>();
         goAlert = gameObject.GetComponentInChildren<GoAlert>();
+        player = GameObject.FindGameObjectWithTag("Player");
 
     }
 
@@ -47,7 +50,17 @@ public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties
     {
     
         collider.radius = radioAtack;
-        Debug.Log("Detecting"+ goAlert.IsAlerted());
+        if (goAlert.IsAlerted())
+        {
+            Debug.Log("Player detected");
+            StartAttack(true);
+        }
+        else
+        {
+            Debug.Log("Player not detected");
+            StartAttack(false);
+        }
+       
     }
 
     public void StartGettingDamage()
