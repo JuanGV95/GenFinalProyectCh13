@@ -165,10 +165,23 @@ public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties,IDamageabl
 
     private void instantiateEnergeticAttack()
     {
-        GameObject energeticAttackInstance = Instantiate(energeticAttack, firePoint2.transform.position, firePoint2.transform.rotation); // Instantiate the energetic attack prefab at the fire point position and rotation
+        /*GameObject energeticAttackInstance = Instantiate(energeticAttack, firePoint2.transform.position, firePoint2.transform.rotation); // Instantiate the energetic attack prefab at the fire point position and rotation
         GameObject energeticAttackInstance2 = Instantiate(energeticAttack, firePoint1.transform.position, firePoint1.transform.rotation); // Instantiate the energetic attack prefab at the fire point position and rotation
         Destroy(energeticAttackInstance, 1f); // Destroy the energetic attack prefab after 2 seconds
         Destroy(energeticAttackInstance2, 1f); // Destroy the energetic attack prefab after 2 seconds
+        CombatTarget propio = GetComponent<CombatTarget>();*/
+        CombatTarget propio = GetComponent<CombatTarget>();
+        GameObject bola2 = Instantiate(energeticAttack, firePoint2.transform.position, firePoint2.transform.rotation);
+        GameObject bola1 = Instantiate(energeticAttack, firePoint1.transform.position, firePoint1.transform.rotation);
+
+        foreach (GameObject bola in new[] { bola1, bola2 })
+        {
+            BolaEnergiaDano d = bola.GetComponent<BolaEnergiaDano>();
+            if (d != null) d.origen = propio;
+            Destroy(bola, 1f);
+        }
+        
+    
     }
    
 
