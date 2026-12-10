@@ -4,16 +4,21 @@ public class EnergyBallsManager : MonoBehaviour
 {
     Rigidbody rb;
     private GameObject player;
-
+     Vector3 direction;
     void Awake()
     {
         rb = gameObject.GetComponent<Rigidbody>();
         player = GameObject.FindGameObjectWithTag("Player");
     }
-   
+
+    void Start()
+    {
+         direction = (player.transform.position - transform.position).normalized;
+        
+     }
     void FixedUpdate()
     {
-        Vector3 direction = (player.transform.position - transform.position).normalized;
+        
         rb.AddForce(direction * 2f, ForceMode.Impulse);
     }
 

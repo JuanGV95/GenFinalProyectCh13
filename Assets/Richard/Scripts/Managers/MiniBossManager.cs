@@ -56,6 +56,7 @@ public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties,IDamageabl
         firePoint2 = GameObject.Find("FirePoint2"); // Find the FirePoint2 child object of the MiniBoss
         firePoint1 = GameObject.Find("FirePoint1"); // Find the FirePoint1 child object of the MiniBoss
         visualEffectPoint = GameObject.Find("VisualEffectPoint"); // Find the VisualEffectPoint child object of the MiniBoss
+        Debug.Log("MiniBoss IsAlive: " + IsAlive);
    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -190,6 +191,7 @@ public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties,IDamageabl
 
     public bool TakeDamage(DamageInfo damageInfo)
     {
+        Debug.Log("TAKEDAMAGE FUE LLAMADO");
         if (!IsAlive || damageInfo.Amount <= 0)
         return false;
 
