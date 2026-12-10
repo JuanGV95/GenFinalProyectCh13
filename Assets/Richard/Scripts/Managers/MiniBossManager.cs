@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties
+public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties,IDamageable
 {
     public int life { get; set; }
     public float radioAtack { get ; set ; }
@@ -17,9 +17,6 @@ public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties
 
     private GameObject player;
     private Rigidbody rigidbody;
-
-    //private LineRenderer laser;
-
 
     
 
@@ -40,10 +37,12 @@ public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties
 
     private GameObject visualEffectPoint;
 
+    public bool IsAlive => life > 0;// Property to check if the MiniBoss is alive
+
 
     void Awake() //Instantiate the properties of the MiniBoss when the game starts
     {
-        life = 100;
+        life = 5000;
         radioAtack = 8f;
         //radioSpecialAttack = 4f;
         damage = 20;
@@ -119,11 +118,12 @@ public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties
 
     public void StartGettingDamage()
     {
-        life -= 20; // Decrease the life of the MiniBoss by 5 when it gets damaged
+        //life -= 20; // Decrease the life of the MiniBoss by 5 when it gets damaged
              
+        Debug.Log("MiniBoss is getting damage. Current life: " + life);
         if(life <= 0)
         {
-
+            
             Debug.Log("MiniBoss is dead");
             animator.SetBool("Death", true);
             animator.SetBool("Attack", false);
@@ -161,23 +161,6 @@ public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties
     
     }
     
-   /*void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            StartGettingDamage();
-            Debug.Log("El jugador golpeó al MiniBoss "+life);
-        }
-    }*/
-    void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Player"))
-        {   
-            StartGettingDamage();
-            Debug.Log("El jugador golpeó al MiniBoss "+life);
-            // Here you can implement the logic to deal damage to the player
-        }
-    }
 
     private void instantiateEnergeticAttack()
     {
@@ -204,4 +187,21 @@ public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties
         yield return new WaitForSeconds(2f);
     }
 }
+
+    public bool TakeDamage(DamageInfo damageInfo)
+    {
+        if (!IsAlive || damageInfo.Amount <= 0)
+        return false;
+
+        life = Mathf.Max(0, life - Mathf.CeilToInt(damageInfo.Amount));
+
+        Debug.Log("MiniBoss recibió daño. Vida actual: " + life);
+
+        if (!IsAlive)
+        {
+            StartGettingDamage();
+        }
+
+        return true;
+    }
 }
