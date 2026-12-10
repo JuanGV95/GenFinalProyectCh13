@@ -42,7 +42,7 @@ public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties,IDamageabl
 
     void Awake() //Instantiate the properties of the MiniBoss when the game starts
     {
-        life = 5000;
+        life = 500;
         radioAtack = 8f;
         //radioSpecialAttack = 4f;
         damage = 20;
@@ -185,7 +185,7 @@ public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties,IDamageabl
             yield return new WaitForSeconds(0.2f);
         }
         Instantiate(WaitingEffect, visualEffectPoint.transform.position, visualEffectPoint.transform.rotation*Quaternion.Euler(0,90,0));
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(3f);
     }
 }
 
