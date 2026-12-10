@@ -608,6 +608,23 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &115296792 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7295126431683754712, guid: ef6606e0c84c1f83284033a768198293, type: 3}
+  m_PrefabInstance: {fileID: 1245963347}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &115296793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 115296792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac97343dd6b6a047bfd180be55c7486, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatTarget
 --- !u!1 &119358988
 GameObject:
   m_ObjectHideFlags: 0
@@ -9324,6 +9341,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 423729161152348149, guid: ef6606e0c84c1f83284033a768198293, type: 3}
+      propertyPath: owner
+      value: 
+      objectReference: {fileID: 1821023133}
     - target: {fileID: 4598757442322969457, guid: ef6606e0c84c1f83284033a768198293, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -9383,7 +9404,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7295126431683754712, guid: ef6606e0c84c1f83284033a768198293, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 115296793}
   m_SourcePrefab: {fileID: 100100000, guid: ef6606e0c84c1f83284033a768198293, type: 3}
 --- !u!1 &1250501283
 GameObject:
@@ -12036,6 +12060,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 285594600312261166, guid: a723c48d9ed849946b6c323f278e8f20, type: 3}
   m_PrefabInstance: {fileID: 238024959}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1821023133 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5732578928669602995, guid: a723c48d9ed849946b6c323f278e8f20, type: 3}
+  m_PrefabInstance: {fileID: 238024959}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1821023132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac97343dd6b6a047bfd180be55c7486, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatTarget
 --- !u!43 &1829889140
 Mesh:
   m_ObjectHideFlags: 0
