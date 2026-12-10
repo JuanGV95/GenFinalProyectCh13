@@ -22,6 +22,8 @@ public class HeroInputReader : MonoBehaviour
 
     public bool AttackPressed => controls.Gameplay.Attack.WasPressedThisFrame();
 
+    public bool HeavyAttackPressed => controls.Gameplay.HeavyAttack.WasPressedThisFrame();
+
     public bool DodgePressed => controls.Gameplay.Dodge.WasPressedThisFrame();
 
     public bool Ability1Pressed => controls.Gameplay.Ability1.WasPressedThisFrame();
@@ -29,6 +31,10 @@ public class HeroInputReader : MonoBehaviour
     public bool Ability2Pressed => controls.Gameplay.Ability2.WasPressedThisFrame();
 
     public bool Ability3Pressed => controls.Gameplay.Ability3.WasPressedThisFrame();
+
+    public bool Ability1Held => controls.Gameplay.Ability1.IsPressed();
+    public bool Ability2Held => controls.Gameplay.Ability2.IsPressed();
+    public bool Ability3Held => controls.Gameplay.Ability3.IsPressed();
 
     private void Awake()
     {
@@ -48,5 +54,16 @@ public class HeroInputReader : MonoBehaviour
     private void OnDestroy()
     {
         controls?.Dispose();
+    }
+
+    public bool IsAbilityHeld(AbilitySlot slot)
+    {
+        return slot switch
+        {
+            AbilitySlot.Ability1 => Ability1Held,
+            AbilitySlot.Ability2 => Ability2Held,
+            AbilitySlot.Ability3 => Ability3Held,
+            _ => false
+        };
     }
 }

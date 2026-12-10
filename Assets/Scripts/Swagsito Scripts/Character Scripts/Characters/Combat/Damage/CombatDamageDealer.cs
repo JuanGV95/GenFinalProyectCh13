@@ -47,7 +47,7 @@ public class CombatDamageDealer : MonoBehaviour
             direction = transform.forward;
         }
 
-        DamageInfo damageInfo = new DamageInfo(finalDamage, owner, hurtbox.transform.position, direction, attack.knockbackForce);
+        DamageInfo damageInfo = new DamageInfo(finalDamage, owner, hurtbox.transform.position, direction, attack.knockbackForce, attack.hitReaction, attack.knockbackVerticalForce, attack.knockbackDuration);
 
         target.TryReceiveDamage(damageInfo);
     }

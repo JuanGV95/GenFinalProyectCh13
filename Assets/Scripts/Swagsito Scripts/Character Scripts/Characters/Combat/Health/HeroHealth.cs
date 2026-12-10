@@ -40,7 +40,9 @@ public class HeroHealth : HealthSystem
 
         float remainingDamage = damageInfo.Amount - blockedDamage;
 
-        DamageInfo reducedDamage = new DamageInfo(remainingDamage, damageInfo.Source, damageInfo.HitPosition, damageInfo.Direction, damageInfo.KnockbackForce);
+        float knockbackMultiplaier = 1f - reduction;
+
+        DamageInfo reducedDamage = new DamageInfo(remainingDamage, damageInfo.Source, damageInfo.HitPosition, damageInfo.Direction, damageInfo.KnockbackForce * knockbackMultiplaier, HitReactionType.None);
 
         bool processed = remainingDamage <= 0f || base.TakeDamage(reducedDamage);
 

@@ -1,5 +1,8 @@
 public enum BufferedInput
 {
     PrimaryAttack,
-    HeavyAttack
+    HeavyAttack,
+    Ability1,
+    Ability2,
+    Ability3,
 }

@@ -14,6 +14,8 @@ public class HeroController : MonoBehaviour
     public StateMachine LocomotionMachine { get; private set; }
     public StateMachine ActionsMachine { get; private set; }
 
+    public HeroAbilityLoadout AbilityLoadout { get; private set; }
+
     [Header("Action Configuration")]
     [SerializeField] private ComboData primaryAttack;
 
@@ -24,6 +26,8 @@ public class HeroController : MonoBehaviour
     [Header("Input Buffer")]
 
     [SerializeField, Min(0f)] private float inputBufferDuration = 0.2f;
+
+    public bool IsDead => ActionsMachine?.CurrentState is DeathState;
 
     public HeroContext Context { get; private set; }
 
@@ -38,6 +42,10 @@ public class HeroController : MonoBehaviour
         ActionsMachine = new StateMachine();
 
         Context = new HeroContext(this, input, motor, animationController, cameraTransform, LocomotionMachine, ActionsMachine, primaryAttack, heavyAttack, defense, inputBufferDuration);
+
+        AbilityLoadout = GetComponent<HeroAbilityLoadout>();
+
+        AbilityLoadout?.Initialize(Context);
     }
 
     private void Start()
@@ -55,10 +63,19 @@ public class HeroController : MonoBehaviour
     {
         float deltaTime = Time.deltaTime;
 
-        RegisterBufferedInputs();
+        if (!IsDead)
+        {
+            AbilityLoadout?.Tick(deltaTime);
 
-        ActionsMachine.Tick(deltaTime);
-        LocomotionMachine.Tick(deltaTime);
+            RegisterBufferedInputs();
+
+            ActionsMachine.Tick(deltaTime);
+
+            if (!IsDead)
+            {
+                LocomotionMachine.Tick(deltaTime);
+            }
+        }
 
         animationController.Tick(deltaTime);
     }
@@ -68,10 +85,13 @@ public class HeroController : MonoBehaviour
 
         motor.RefreshGround();
 
-        ActionsMachine.FixedTick(fixedDeltaTime);
-        LocomotionMachine.FixedTick(fixedDeltaTime);
+        if (!IsDead)
+        {
+            ActionsMachine.FixedTick(fixedDeltaTime);
+            LocomotionMachine.FixedTick(fixedDeltaTime);
+        }
 
-        motor.SetRotationAllowed(Context.ActionResolver.CanRotate);
+        motor.SetRotationAllowed(!IsDead && Context.ActionResolver.CanRotate);
 
         motor.FixedTick(fixedDeltaTime);
     }
@@ -79,14 +99,27 @@ public class HeroController : MonoBehaviour
     {
         if (input.AttackPressed)
         {
-            Context.InputBuffer.Register(
-                BufferedInput.PrimaryAttack);
+            Context.InputBuffer.Register(BufferedInput.PrimaryAttack);
+        }
+
+        if (input.HeavyAttackPressed)
+        {
+            Context.InputBuffer.Register(BufferedInput.HeavyAttack);
         }
 
         if (input.Ability1Pressed)
         {
-            Context.InputBuffer.Register(
-                BufferedInput.HeavyAttack);
+            Context.InputBuffer.Register(BufferedInput.Ability1);
+        }
+
+        if (input.Ability2Pressed)
+        {
+            Context.InputBuffer.Register(BufferedInput.Ability2);
+        }
+
+        if (input.Ability3Pressed)
+        {
+            Context.InputBuffer.Register(BufferedInput.Ability3);
         }
     }
 }

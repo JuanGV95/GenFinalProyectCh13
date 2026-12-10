@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99dad5dd020489347b97110e2023e4ed, type: 3}
+  m_Name: NewAbility
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityData
+  actionName: Energy Shield
+  duration: 3
+  animationScope: 0
+  animationStatePath: 
+  animationTransitionDuration: 0.05
+  rules:
+    movementMultiplier: 0.1
+    allowRotation: 1
+    allowJump: 0
+    allowSprint: 0
+    allowInAir: 0
+    priority: 25
+    canBeInterrupted: 1
+    reactionResistance: 0
+  activationType: 3
+  description: 
+  icon: {fileID: 0}
+  effects:
+  - {fileID: 11400000, guid: d135007aea0ab4e4c92def9542b4848c, type: 2}
+  - {fileID: 11400000, guid: 8b7764e49312d06438f1b56bcbefeb65, type: 2}
+  activationTime: 1
+  cooldown: 12
+  maxCharges: 1
+  resourceCost: 5
+  channelInterval: 0.5
+  channelResourceCost: 5
+  minChargeTime: 0.3
+  maxChargeTime: 2
+  minChargeMultiplier: 0.5
+  maxChargeMultiplier: 2
+  chargeRecoveryDuration: 0.4
+  autoReleaseAtMaxCharge: 0
+  chargeEffects: []
