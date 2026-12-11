@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: AE_EnergyDagger
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileAbilityEffect
   projectileData: {fileID: 11400000, guid: 5573c3ce67a235141be1d51d0706b62d, type: 2}
-  spawnSlot: 1
+  spawnSlot: 2
   fireOnBegin: 1
   fireOnPulse: 0

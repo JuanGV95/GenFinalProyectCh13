@@ -13,35 +13,35 @@ MonoBehaviour:
   m_Name: AB_ChargedDagger
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   actionName: Charged Dagger
-  duration: 1
+  duration: 2
   animationScope: 1
-  animationStatePath: 
+  animationStatePath: Abilities.Charge
   animationTransitionDuration: 0.05
   rules:
-    movementMultiplier: 0.7
+    movementMultiplier: 0.399
     allowRotation: 1
-    allowJump: 0
-    allowSprint: 0
-    allowInAir: 0
+    allowJump: 1
+    allowSprint: 1
+    allowInAir: 1
     priority: 30
     canBeInterrupted: 1
-    reactionResistance: 0
+    reactionResistance: 1
   activationType: 3
   description: Lanza una daga magica hacia adelante
   icon: {fileID: 0}
   effects:
   - {fileID: 11400000, guid: 4802643333e1579489544eeea0ea55a6, type: 2}
-  activationTime: 0
+  activationTime: 0.2
   cooldown: 5
-  maxCharges: 1
-  resourceCost: 0
-  channelInterval: 0.5
+  maxCharges: 3
+  resourceCost: 40
+  channelInterval: 0.3
   channelResourceCost: 5
   minChargeTime: 0.3
   maxChargeTime: 2
   minChargeMultiplier: 0.5
   maxChargeMultiplier: 2
   chargeRecoveryDuration: 0.4
-  autoReleaseAtMaxCharge: 0
+  autoReleaseAtMaxCharge: 1
   chargeEffects:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: aa281b30d410ded44933a50dbea433e3, type: 2}

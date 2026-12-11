@@ -23,7 +23,7 @@ MonoBehaviour:
   damage: 30
   hitReaction: 1
   knockbackForce: 3
-  knockbackVerticalForce: 0
+  knockbackVerticalForce: 0.2
   knockbackDuration: 0.2
   impactPrefab: {fileID: 0}
   impactLifetime: 2

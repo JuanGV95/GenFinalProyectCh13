@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35ed5d19ed01d2f4182cee053ec01fa6, type: 3}
   m_Name: VFX_Summoning
   m_EditorClassIdentifier: Assembly-CSharp::PersistentVisualEffect
-  visualPrefab: {fileID: 0}
+  visualPrefab: {fileID: 726024313456367128, guid: ca15f44d346df8f4ea2cde79a632bf2d, type: 3}
   localOffset: {x: 0, y: 0, z: 0}
-  scaleWithCharge: 0
+  scaleWithCharge: 1
   minVisualScale: 0.25
-  maxVisualScale: 1.5
+  maxVisualScale: 4
