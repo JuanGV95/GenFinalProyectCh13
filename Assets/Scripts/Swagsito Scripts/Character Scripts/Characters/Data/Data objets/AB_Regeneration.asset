@@ -33,7 +33,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 26469e4a0c09a1f4e917044b061560e1, type: 2}
   - {fileID: 11400000, guid: 8b7764e49312d06438f1b56bcbefeb65, type: 2}
   activationTime: 0
-  cooldown: 5
+  cooldown: 10
   maxCharges: 1
   resourceCost: 0
   channelInterval: 0.5

@@ -45,7 +45,7 @@ public class MiniBossManager : MonoBehaviour, IBehaviors, IProperties,IDamageabl
         life = 500;
         radioAtack = 8f;
         //radioSpecialAttack = 4f;
-        damage = 20;
+        damage = 10;
         position = transform.position;
         collider = gameObject.GetComponentInChildren<SphereCollider>();
         goAlert = gameObject.GetComponentInChildren<GoAlert>();

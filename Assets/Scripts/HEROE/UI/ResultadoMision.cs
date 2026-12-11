@@ -35,6 +35,14 @@ public static class ResultadoMision
     public static int vialesUsados;
     public static int danos;
 
+    // Al terminar la misión se reponen los viales de Gen H que falten y se cobran (los llena PantallaResultado).
+    public static int vialesRepuestos;
+    public static int costoViales;
+
+    // Si la misión termina al derrotar al mini jefe sin todos los rehenes, cada rehén que faltó es una multa.
+    public static int rehenesPerdidos;
+    public static int multaRehenes;
+
     // Los llena TerminarMision.
     public static float segundos;
     public static bool victoria;
@@ -59,6 +67,10 @@ public static class ResultadoMision
         ciborgsDesactivados = 0;
         vialesUsados = 0;
         danos = 0;
+        vialesRepuestos = 0;
+        costoViales = 0;
+        rehenesPerdidos = 0;
+        multaRehenes = 0;
         segundos = 0f;
         aplicado = false;
     }
@@ -83,6 +95,7 @@ public static class ResultadoMision
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
+        Sonidos.Suave(Sonidos.TRANSICION);
         SceneManager.LoadScene(escena);
     }
 }

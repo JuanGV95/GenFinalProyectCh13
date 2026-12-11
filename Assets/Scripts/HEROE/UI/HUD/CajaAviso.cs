@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-// Caja del HUD para avisos de interacción: [E] LIBERAR REHÉN.
+// Caja del HUD para avisos de interacción: [G] LIBERAR REHÉN.
 // Aparece y desaparece con un fundido; la usan los objetos interactuables a través de HUDJuego.
 public class CajaAviso : MonoBehaviour
 {
@@ -17,9 +17,15 @@ public class CajaAviso : MonoBehaviour
         if (grupo != null) grupo.alpha = 0f;
     }
 
-    public void Mostrar(string teclaTexto, string mensaje)
+    // botonMando: lo que se muestra con control (vacío = la tabla general de TeclaContextual).
+    public void Mostrar(string teclaTexto, string mensaje, string botonMando = null)
     {
-        if (tecla != null) tecla.text = teclaTexto;
+        if (tecla != null)
+        {
+            TeclaContextual tc = tecla.GetComponent<TeclaContextual>();
+            if (tc != null) tc.mando = botonMando ?? "";
+            tecla.text = teclaTexto;
+        }
         if (texto != null) texto.text = mensaje;
         alfaObjetivo = 1f;
     }

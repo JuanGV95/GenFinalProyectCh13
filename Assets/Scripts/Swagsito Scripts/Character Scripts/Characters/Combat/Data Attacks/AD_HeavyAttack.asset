@@ -27,7 +27,7 @@ MonoBehaviour:
     canBeInterrupted: 0
     reactionResistance: 2
   startupDuration: 0.15
-  activeDuration: 0.1
+  activeDuration: 0.25
   hitboxSlots: 4
   hitReaction: 1
   damage: 40

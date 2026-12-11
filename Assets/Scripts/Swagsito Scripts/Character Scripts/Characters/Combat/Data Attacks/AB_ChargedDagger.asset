@@ -32,7 +32,7 @@ MonoBehaviour:
   effects:
   - {fileID: 11400000, guid: 4802643333e1579489544eeea0ea55a6, type: 2}
   activationTime: 0.2
-  cooldown: 5
+  cooldown: 6
   maxCharges: 3
   resourceCost: 40
   channelInterval: 0.3

@@ -36,6 +36,12 @@ public class PantallaResultado : MonoBehaviour
     [SerializeField] int segundosSinPenalizacion = 300;
     [Tooltip("Cada cuántos segundos extra se resta 1 punto.")]
     [SerializeField] int segundosPorPunto = 10;
+    [Tooltip("Lo que cuesta reponer cada vial de Gen H que falte al terminar la misión.")]
+    [SerializeField] int precioVial = 75;
+    [Tooltip("Multa por cada rehén que no se rescató cuando la misión termina al derrotar al mini jefe.")]
+    [SerializeField] int multaPorRehen = 50;
+    [Tooltip("Dinero extra por cada rehén rescatado (solo en Victoria), además del pago del contrato.")]
+    [SerializeField] int bonoPorRehen = 100;
     [Tooltip("Reputación que abre el Acto II (igual que la misión de acto).")]
     [SerializeField] int metaReputacion = 300;
 
@@ -60,6 +66,7 @@ public class PantallaResultado : MonoBehaviour
         ClicUI.Conectar(transform, "AyudaRepetir", Repetir);
         ClicUI.Conectar(transform, "AyudaVolver", Volver);
         Mostrar();
+        Sonidos.Reproducir(esVictoria ? Sonidos.COMPLETADA : Sonidos.FALLIDA, true);
     }
 
     void Update()
@@ -91,32 +98,52 @@ public class PantallaResultado : MonoBehaviour
         int puntos = pRehenes + pCiborgs + pTiempo;
         string nota = Calificar(rescatados, totales);
 
-        Fila(0, $"REHENES RESCATADOS  {rescatados}/{totales}", "+" + pRehenes, false);
-        Fila(1, $"CIBORGS DESACTIVADOS  {ResultadoMision.ciborgsDesactivados}", "+" + pCiborgs, false);
-        Fila(2, $"VIALES DE GEN H  {ResultadoMision.vialesUsados}/{Progreso.VialesMaximos}", "0", false);
-        Fila(3, "DAÑOS A LA PROPIEDAD", ResultadoMision.danos > 0 ? "-$" + ResultadoMision.danos : "$0", ResultadoMision.danos > 0);
-        Fila(4, $"PENALIZACIÓN DE TIEMPO  {segs / 60:00}:{segs % 60:00}", pTiempo.ToString(), pTiempo < 0);
-        if (total != null) total.text = puntos.ToString();
-        if (calificacion != null) calificacion.text = nota;
-        if (agente != null) agente.text = ResultadoMision.agente;
-        if (alias != null) alias.text = ResultadoMision.alias;
-
-        int fondosGanados = esVictoria ? ResultadoMision.pago - ResultadoMision.danos : -ResultadoMision.danos;
+        int fondosGanados;
         int repGanada = esVictoria ? ResultadoMision.reputacionPorCompletar : 0;
+        if (!ResultadoMision.aplicado)
+        {
+            // Reposición de viales: se completan hasta el máximo y se cobra cada uno que faltaba.
+            ResultadoMision.vialesRepuestos = Mathf.Max(0, Progreso.VialesMaximos - Progreso.Viales);
+            ResultadoMision.costoViales = ResultadoMision.vialesRepuestos * precioVial;
+            // Rehenes que no se rescataron (la misión se gana al derrotar al mini jefe): multa por cada uno.
+            ResultadoMision.rehenesPerdidos = esVictoria ? Mathf.Max(0, totales - rescatados) : 0;
+            ResultadoMision.multaRehenes = ResultadoMision.rehenesPerdidos * multaPorRehen;
+        }
+        int multas = ResultadoMision.danos + ResultadoMision.multaRehenes;
+        int cobros = multas + ResultadoMision.costoViales;
+        int bono = esVictoria ? rescatados * bonoPorRehen : 0;
+        fondosGanados = esVictoria ? ResultadoMision.pago + bono - cobros : -cobros;
 
         if (!ResultadoMision.aplicado)
         {
             ResultadoMision.aplicado = true;
             Progreso.Fondos += fondosGanados;
             Progreso.Reputacion += repGanada;
+            Progreso.Viales = Progreso.VialesMaximos;
             if (esVictoria) Progreso.RegistrarCorrida(ResultadoMision.idMision, nota);
         }
+
+        Fila(0, bono > 0 ? $"REHENES RESCATADOS  {rescatados}/{totales}  (+${bono})" : $"REHENES RESCATADOS  {rescatados}/{totales}",
+            "+" + pRehenes, false);
+        Fila(1, $"CIBORGS DESACTIVADOS  {ResultadoMision.ciborgsDesactivados}", "+" + pCiborgs, false);
+        int repuestos = ResultadoMision.vialesRepuestos;
+        Fila(2, repuestos > 0 ? $"VIALES REPUESTOS  {repuestos} x ${precioVial}" : $"VIALES DE GEN H  {ResultadoMision.vialesUsados}/{Progreso.VialesMaximos}",
+            ResultadoMision.costoViales > 0 ? "-$" + ResultadoMision.costoViales : "$0", ResultadoMision.costoViales > 0);
+        Fila(3, ResultadoMision.rehenesPerdidos > 0 ? $"DAÑOS + REHENES SIN RESCATAR ({ResultadoMision.rehenesPerdidos})" : "DAÑOS A LA PROPIEDAD",
+            multas > 0 ? "-$" + multas : "$0", multas > 0);
+        Fila(4, $"PENALIZACIÓN DE TIEMPO  {segs / 60:00}:{segs % 60:00}", pTiempo.ToString(), pTiempo < 0);
+        if (total != null) total.text = puntos.ToString();
+        if (calificacion != null) calificacion.text = nota;
+        if (agente != null) agente.text = ResultadoMision.agente;
+        if (alias != null) alias.text = ResultadoMision.alias;
 
         if (recompensa != null)
         {
             if (esVictoria) recompensa.text = $"+${Mathf.Max(0, fondosGanados)}  /  +{repGanada} REPUTACIÓN";
             else recompensa.text = ResultadoMision.danos > 0
-                ? $"MULTA DE ${ResultadoMision.danos} DEDUCIDA DEL SUELDO"
+                ? $"MULTA DE ${cobros} DEDUCIDA DEL SUELDO"
+                : ResultadoMision.costoViales > 0
+                ? $"REPOSICIÓN DE VIALES: ${cobros} DEDUCIDA DEL SUELDO"
                 : "SIN MULTA. PERO QUEDA EN TU EXPEDIENTE";
         }
 

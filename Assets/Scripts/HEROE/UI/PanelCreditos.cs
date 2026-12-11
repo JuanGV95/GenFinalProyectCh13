@@ -10,7 +10,13 @@ public class PanelCreditos : MonoBehaviour
 
     void Awake() => ClicUI.Conectar(transform, "AyudaVolver", Volver);
 
-    public void Volver() => alVolver?.Invoke();
+    void OnEnable() => Sonidos.Reproducir(Sonidos.ABRIR_PANEL);
+
+    public void Volver()
+    {
+        Sonidos.Reproducir(Sonidos.VOLVER);
+        alVolver?.Invoke();
+    }
 
     void Update()
     {

@@ -86,4 +86,15 @@ public static class EntradaUI
         return Input.GetKeyDown(KeyCode.F);
 #endif
     }
+
+    // G  /  botón Start (Menu en Xbox, Options en PlayStation). Solo en la pantalla de Configuración.
+    public static bool Guardar()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return (Keyboard.current != null && Keyboard.current.gKey.wasPressedThisFrame)
+            || (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame);
+#else
+        return Input.GetKeyDown(KeyCode.G);
+#endif
+    }
 }

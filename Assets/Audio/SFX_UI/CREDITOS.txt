@@ -1,0 +1,5 @@
+Sonidos de interfaz: "Modern UI SFX" de Andrea Baroni / Cyberleaf Studio
+https://andreabaroni.com
+
+Licencia comprada: se usan dentro del juego (builds web y ejecutable).
+No se redistribuyen sueltos: no subir estos WAV como descarga aparte ni a un repositorio público.

@@ -48,9 +48,46 @@ public class CombateEnemigo : MonoBehaviour, IDamageable
         propio = GetComponent<CombatTarget>();
         animator = GetComponent<Animator>();
         barra = GetComponentInChildren<HealthBar>();
+        if (barra != null) EstiloBarraEnemigo.Aplicar(barra.slider);
         escalaOriginal = transform.localScale;
+        AjustarHurtbox();
         AplicarTamano(1f);
     }
+
+    // En los ciborgs mediano y grande la cápsula del Hurtbox estaba centrada en los pies:
+    // la mitad quedaba bajo el piso y los puños de Maya pasaban por encima.
+    // Aquí se acomoda (solo en el juego, sin tocar el prefab de Richard) para que vaya
+    // del piso a la cabeza del modelo, con un radio mínimo para que los golpes entren.
+    void AjustarHurtbox()
+    {
+        Bounds cuerpo = new Bounds();
+        bool hay = false;
+        foreach (Renderer r in GetComponentsInChildren<Renderer>())
+        {
+            if (!r.enabled || r is ParticleSystemRenderer) continue;
+            if (!hay) { cuerpo = r.bounds; hay = true; } else cuerpo.Encapsulate(r.bounds);
+        }
+        if (!hay) return;
+
+        foreach (Hurtbox h in GetComponentsInChildren<Hurtbox>(true))
+        {
+            CapsuleCollider cap = h.GetComponent<CapsuleCollider>();
+            if (cap == null || cap.direction != 1) continue;
+            Transform t = cap.transform;
+            float escalaY = Mathf.Max(0.0001f, Mathf.Abs(t.lossyScale.y));
+            float escalaXZ = Mathf.Max(0.0001f, Mathf.Max(Mathf.Abs(t.lossyScale.x), Mathf.Abs(t.lossyScale.z)));
+            float piso = t.InverseTransformPoint(new Vector3(t.position.x, transform.position.y, t.position.z)).y;
+            float alto = Mathf.Max(cap.height, (cuerpo.max.y - transform.position.y) / escalaY);
+            float radio = Mathf.Max(cap.radius, RADIO_MINIMO / escalaXZ);
+            cap.radius = radio;
+            cap.height = Mathf.Max(alto, radio * 2f);
+            Vector3 centro = cap.center;
+            centro.y = piso + cap.height * 0.5f;
+            cap.center = centro;
+        }
+    }
+
+    const float RADIO_MINIMO = 0.55f; // metros
 
     // Lo llama el SpawnerZona. Más grande = más vida y más daño, pero más lento.
     public void AplicarTamano(float factor)

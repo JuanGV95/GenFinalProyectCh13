@@ -1,0 +1,266 @@
+# H-EROE / Tabla de idioma
+# Formato: ESPAÑOL<TAB>ENGLISH  (una línea por texto; \n = salto de línea)
+# {0}, {1}... son partes variables (números, nombres). Lo que quede dentro también se traduce si está en la tabla.
+# Para agregar un texto nuevo: copia exactamente el texto en español, pon un TAB y su traducción.
+
+# ---------- Comunes ----------
+SÍ	YES
+NO	NO
+VOLVER	BACK
+SALIR	QUIT
+CONTINUAR	CONTINUE
+RESTABLECER	RESET
+SELECCIONAR	SELECT
+NAVEGAR	NAVIGATE
+AJUSTAR	ADJUST
+PESTAÑA	TAB
+DESPLAZAR	SCROLL
+OPCIONES	OPTIONS
+ACCIÓN	ACTION
+TECLADO	KEYBOARD
+MANDO	GAMEPAD
+ESPACIO	SPACE
+CLIC	CLICK
+CLIC IZQ	LEFT CLICK
+STICK IZQ	LEFT STICK
+CRUCETA ARRIBA	D-PAD UP
+GDN // TERMINAL DE DESPACHO	GDN // DISPATCH TERMINAL
+FONDOS	FUNDS
+REPUTACIÓN	REPUTATION
+REPUTACIÓN GDN	GDN REPUTATION
+GEN H	GEN H
+1 VIAL	1 VIAL
+VIALES DE GEN H	GEN H VIALS
+LICENCIA: APROBADA	LICENSE: APPROVED
+LICENCIA: EN RIESGO	LICENSE: AT RISK
+LICENCIA: PROVISIONAL	LICENSE: PROVISIONAL
+LICENCIA PROVISIONAL APROBADA	PROVISIONAL LICENSE APPROVED
+PROTOTIPO v0.1  /  MENÚ PRINCIPAL	PROTOTYPE v0.1  /  MAIN MENU
+PROTOTIPO v0.1  /  CONFIGURACIÓN	PROTOTYPE v0.1  /  SETTINGS
+PROTOTIPO v0.1  /  CRÉDITOS	PROTOTYPE v0.1  /  CREDITS
+PROTOTIPO v0.1  /  MISIONES	PROTOTYPE v0.1  /  MISSIONS
+
+# ---------- Menú principal ----------
+JUGAR	PLAY
+CONFIGURACIÓN	SETTINGS
+CRÉDITOS	CREDITS
+Despliega a un agente en su próxima misión.	Deploy an agent on their next mission.
+Ajusta sonido, idioma, controles y gráficos.	Adjust sound, language, controls and graphics.
+Conoce al equipo detrás de la agencia.	Meet the team behind the agency.
+Cierra la terminal de despacho. El papeleo puede esperar.	Close the dispatch terminal. The paperwork can wait.
+
+# ---------- Créditos ----------
+DIRECCIÓN Y DISEÑO	DIRECTION AND DESIGN
+PROGRAMACIÓN	PROGRAMMING
+NARRATIVA, NIVELES Y 3D	NARRATIVE, LEVELS AND 3D
+TECNOLOGÍA Y LICENCIAS	TECHNOLOGY AND LICENSES
+Gestión del proyecto, GDD, diseño UX/UI	Project management, GDD, UX/UI design
+Programador principal	Lead programmer
+Programación de enemigos e IA	Enemy programming and AI
+Diseño de niveles, modelado 3D y Personajes	Level design, 3D modeling and characters
+Hecho con Unity 6 / Fuente Orbitron, SIL Open Font License 1.1\nModelos y entornos Low Poly	Made with Unity 6 / Orbitron font, SIL Open Font License 1.1\nLow Poly models and environments
+Hecho con Unity 6 / Fuente Orbitron, SIL Open Font License 1.1 / Modelos y entornos Low Poly\nSonidos de interfaz: Modern UI SFX, de Andrea Baroni / Cyberleaf Studio (andreabaroni.com)	Made with Unity 6 / Orbitron font, SIL Open Font License 1.1 / Low Poly models and environments\nInterface sounds: Modern UI SFX, by Andrea Baroni / Cyberleaf Studio (andreabaroni.com)
+Agradecimientos especiales a Recursos Humanos por aprobar este proyecto	Special thanks to Human Resources for approving this project
+
+# ---------- Configuración ----------
+SONIDO	SOUND
+IDIOMA	LANGUAGE
+CONTROLES	CONTROLS
+GRÁFICOS	GRAPHICS
+VOLUMEN	VOLUME
+VOLUMEN GENERAL	MASTER VOLUME
+MÚSICA	MUSIC
+EFECTOS	EFFECTS
+SUBTÍTULOS	SUBTITLES
+IDIOMA DE SUBTÍTULOS	SUBTITLE LANGUAGE
+SILENCIAR EN SEGUNDO PLANO	MUTE IN BACKGROUND
+IDIOMA DE LA INTERFAZ	INTERFACE LANGUAGE
+INTERFAZ	INTERFACE
+LECTURA	READABILITY
+NORMAL	NORMAL
+FONDO DE SUBTÍTULOS	SUBTITLE BACKGROUND
+ESPAÑOL	ESPAÑOL
+ENGLISH	ENGLISH
+PANTALLA	DISPLAY
+MODO DE PANTALLA	DISPLAY MODE
+PANTALLA COMPLETA	FULLSCREEN
+SIN BORDES	BORDERLESS
+VENTANA	WINDOWED
+RESOLUCIÓN	RESOLUTION
+MOVIMIENTO	MOVEMENT
+COMBATE	COMBAT
+MOVERSE	MOVE
+ATACAR	ATTACK
+HABILIDAD	ABILITY
+HABILIDAD ESPECIAL	SPECIAL ABILITY
+INTERACTUAR	INTERACT
+ESQUIVAR	DODGE
+PAUSA	PAUSE
+SALTAR	JUMP
+CORRER	SPRINT
+INYECTAR GEN H	INJECT GEN H
+Así se controla a Maya con teclado y mando. Por ahora los controles no se pueden cambiar.	This is how you control Maya with keyboard and gamepad. Controls can't be changed for now.
+RT	RT
+GUARDAR	SAVE
+GUARDAR  [G]	SAVE  [G]
+GUARDAR  [START]	SAVE  [START]
+SIN CAMBIOS	NO CHANGES
+DESCARTAR	DISCARD
+TIENES CAMBIOS SIN GUARDAR	YOU HAVE UNSAVED CHANGES
+¿Quieres aplicarlos antes de salir? Si los descartas, todo vuelve como estaba.	Apply them before leaving? If you discard them, everything goes back to how it was.
+CAMBIOS GUARDADOS	CHANGES SAVED
+Ajusta el volumen de todo el juego.\n\nSi la Coordinadora grita mucho por la radio, empieza por aquí.	Adjusts the volume of the whole game.\n\nIf the Coordinator yells too much over the radio, start here.
+Volumen de la música de los menús y de las misiones.	Volume of the music in menus and missions.
+Disparos, explosiones, alarmas y el sonido de los viales de Gen H.	Gunfire, explosions, alarms and the sound of Gen H vials.
+Silencia el juego cuando cambias a otra ventana.	Mutes the game when you switch to another window.
+Cambia el idioma de menús, HUD y expedientes.\n\nDisponible en español e inglés. El Manual de Empleados sigue siendo igual de largo en los dos.	Changes the language of menus, HUD and case files.\n\nAvailable in Spanish and English. The Employee Handbook is just as long in both.
+Idioma de los globos de diálogo y de los subtítulos.	Language of speech bubbles and subtitles.
+Muestra los diálogos en pantalla. Como los personajes no tienen voces habladas, se recomienda dejarlos activados.	Shows dialogue on screen. Characters have no voice acting, so keeping them on is recommended.
+Agrega una franja oscura detrás de los subtítulos para leerlos mejor.	Adds a dark strip behind subtitles so they are easier to read.
+Elige cómo se muestra el juego en tu monitor.\n\nPantalla completa ofrece el mejor rendimiento. Sin bordes facilita cambiar de ventana.	Choose how the game is shown on your monitor.\n\nFullscreen gives the best performance. Borderless makes switching windows easier.
+Elige cómo se muestra el juego en tu monitor.\n\nPantalla completa ofrece el mejor rendimiento. Sin bordes usa la resolución de tu monitor y facilita cambiar de ventana.	Choose how the game is shown on your monitor.\n\nFullscreen gives the best performance. Borderless uses your monitor's resolution and makes switching windows easier.
+Resolución de la imagen. Si el juego se ve lento, prueba una más baja. En SIN BORDES se usa la del monitor.	Image resolution. If the game feels slow, try a lower one. In BORDERLESS your monitor's resolution is used.
+Resolución de la imagen. Si el juego se ve lento, prueba una más baja.	Image resolution. If the game feels slow, try a lower one.
+En la versión web la resolución la decide la ventana del navegador.	In the web version the browser window decides the resolution.
+
+# ---------- Selección de misión ----------
+MISIONES	MISSIONS
+MISIÓN	MISSION
+MISIÓN DE ACTO	ACT MISSION
+MISIÓN DE ACTO  /  ABRE EL ACTO II	ACT MISSION  /  UNLOCKS ACT II
+ACTO I	ACT I
+ACTO II	ACT II
+ACTO III	ACT III
+AGENTE	AGENT
+DESPLEGAR	DEPLOY
+DIFICULTAD	DIFFICULTY
+PAGO POR CORRIDA	PAY PER RUN
+MEJOR / CORRIDAS	BEST / RUNS
+REJUGABLES	REPLAYABLE
+EL TANQUE	THE TANK
+VOLTIO	VOLT
+SOMBRA	SHADOW
+LABORATORIOS ALFA	ALPHA LABS
+PRÓXIMAMENTE	COMING SOON
+Juega las misiones de este acto para subir tu reputación.	Play this act's missions to raise your reputation.
+Rescata a los científicos del laboratorio	Rescue the scientists from the lab
+Rescata a los cientificos del laboratorio	Rescue the scientists from the lab
+EL ACTO II SE ABRE AL COMPLETAR LA MISIÓN DE ACTO.	ACT II UNLOCKS WHEN YOU COMPLETE THE ACT MISSION.
+ESTA MISIÓN TODAVÍA NO ESTÁ DISPONIBLE.	THIS MISSION IS NOT AVAILABLE YET.
+FONDOS INSUFICIENTES PARA EL SEGURO DEL AGENTE.	NOT ENOUGH FUNDS FOR THE AGENT'S INSURANCE.
+NO TE QUEDAN SUFICIENTES VIALES DE GEN H.	YOU DON'T HAVE ENOUGH GEN H VIALS LEFT.
+COSTO: GRATIS	COST: FREE
+COSTO: ${0} DE SEGURO	COST: ${0} INSURANCE
+COSTO: {0} VIALES DE GEN H   /   RECOMPENSA: ${1}	COST: {0} GEN H VIALS   /   REWARD: ${1}
+${0}  /  +{1} REP	${0}  /  +{1} REP
+TE FALTAN {0} PUNTOS	{0} POINTS TO GO
+NECESITAS {0} DE REPUTACIÓN. TIENES {1}.	YOU NEED {0} REPUTATION. YOU HAVE {1}.
+LA ESCENA "{0}" NO ESTÁ EN BUILD SETTINGS.	SCENE "{0}" IS NOT IN BUILD SETTINGS.
+
+# ---------- HUD ----------
+SALUD	HEALTH
+REHENES	HOSTAGES
+CIBORGS	CYBORGS
+ATAQUE	ATTACK
+TIEMPO BALA	BULLET TIME
+Objetivo	Objective
+OBJETIVO: rescata a los científicos secuestrados	OBJECTIVE: rescue the kidnapped scientists
+LIBERAR REHÉN	FREE HOSTAGE
+COORDINADORA	COORDINATOR
+Ese ciborg tiene seguro. Tú no. Cuidado con la mercancía.	That cyborg is insured. You're not. Mind the merchandise.
+Ese ciborg tiene seguro. Tú no.	That cyborg is insured. You're not.
+Eso va a tu sueldo.	That's coming out of your paycheck.
+RR.HH. ya está redactando el memo.	HR is already drafting the memo.
+¿Sabes cuánto cuesta eso? Yo sí: está en tu expediente.	Do you know how much that costs? I do: it's in your file.
+Recuerden: los daños en la recepción se descuentan del sueldo.	Remember: damage to the lobby comes out of your paycheck.
+
+# ---------- Pausa ----------
+MISIÓN  /  PAUSA	MISSION  /  PAUSED
+MISIÓN: {0}	MISSION: {0}
+TIEMPO	TIME
+DAÑOS	DAMAGE
+REINICIAR MISIÓN	RESTART MISSION
+SALIR A MISIONES	EXIT TO MISSIONS
+COORDINADORA: "Pausa de cinco minutos. El reloj de multas sigue corriendo."	COORDINATOR: "Five-minute break. The fine clock is still running."
+Vuelve a la misión. Los ciborgs no se desactivan solos.	Back to the mission. Cyborgs don't switch themselves off.
+Empieza la misión de nuevo. El progreso de esta corrida se pierde.	Start the mission over. Progress from this run is lost.
+Abandona la misión y vuelve a la Selección de misión.	Leave the mission and return to Mission Select.
+Ajusta sonido, idioma y gráficos sin salir de la misión.	Adjust sound, language and graphics without leaving the mission.
+¿REINICIAR LA MISIÓN?	RESTART THE MISSION?
+¿SALIR DE LA MISIÓN?	LEAVE THE MISSION?
+Empiezas de nuevo y se pierde el progreso de esta corrida.	You start over and this run's progress is lost.
+Vuelves a la Selección de misión y se pierde el progreso de esta corrida.	You go back to Mission Select and this run's progress is lost.
+REINICIAR	RESTART
+CANCELAR	CANCEL
+ACEPTAR	ACCEPT
+¿ESTÁS SEGURO?	ARE YOU SURE?
+
+# ---------- Resultados ----------
+¡MISIÓN COMPLETADA!	MISSION COMPLETE!
+MISIÓN FALLIDA	MISSION FAILED
+MISIÓN  /  RESULTADOS	MISSION  /  RESULTS
+HOJA DE LIQUIDACIÓN  /  GDN	SETTLEMENT SHEET  /  GDN
+LIQUIDACIÓN	SETTLEMENT
+CALIFICACIÓN	GRADE
+PUNTUACIÓN FINAL	FINAL SCORE
+RECOMPENSA	REWARD
+SANCIÓN	PENALTY
+ADVERTENCIA DE RR.HH.	HR WARNING
+REPETIR MISIÓN	REPLAY MISSION
+REINTENTAR	RETRY
+VOLVER A MISIONES	BACK TO MISSIONS
+¡Buen trabajo! Aunque los daños en la recepción se descuentan de la recompensa.	Good job! Although damage to the lobby comes out of the reward.
+Esto va a tu expediente. Y a tu sueldo. Recursos Humanos te espera el lunes.	This goes on your record. And your paycheck. HR expects you on Monday.
+DAÑOS A LA PROPIEDAD	PROPERTY DAMAGE
+REHENES RESCATADOS  {0}	HOSTAGES RESCUED  {0}
+CIBORGS DESACTIVADOS  {0}	CYBORGS DISABLED  {0}
+VIALES DE GEN H  {0}	GEN H VIALS  {0}
+PENALIZACIÓN DE TIEMPO  {0}	TIME PENALTY  {0}
++${0}  /  +{1} REPUTACIÓN	+${0}  /  +{1} REPUTATION
+MULTA DE ${0} DEDUCIDA DEL SUELDO	${0} FINE DEDUCTED FROM YOUR PAYCHECK
+SIN MULTA. PERO QUEDA EN TU EXPEDIENTE	NO FINE. BUT IT STAYS ON YOUR RECORD
+{0} / {1} para abrir el Acto II	{0} / {1} to unlock Act II
+
+# Radio de la Coordinadora durante la misión (RadioCoordinadora, MensajeRadio)
+Agente, entra, saca a los científicos y no rompas nada que no puedas pagar.	Agent, get in, get the scientists out and don't break anything you can't pay for.
+Uno fuera. Sigue así y quizá cobres completo.	One out. Keep it up and you might get paid in full.
+Queda uno. No lo arruines ahora.	One left. Don't blow it now.
+Te vieron. Ahora sí, cuidado con la mercancía.	They spotted you. Now really, mind the merchandise.
+Alarma activada. El seguro no cubre tu torpeza.	Alarm triggered. Insurance doesn't cover clumsiness.
+Tu salud está en rojo. Usa un vial de Gen H.	Your health is in the red. Use a Gen H vial.
+Gen H aplicado. Va por cuenta de tu sueldo.	Gen H applied. It comes out of your paycheck.
+Ese era tu último vial de Gen H.	That was your last Gen H vial.
+No te quedan viales. Aguanta como puedas.	You're out of vials. Hang in there.
+Estás entero. El Gen H no se desperdicia.	You're in one piece. Gen H is not to be wasted.
+Escribe aquí lo que dice la Coordinadora.	Write what the Coordinator says here.
+
+# Selección de misión: tarjetas y pestañas de actos
+RECOMPENSA DEL CONTRATO	CONTRACT REWARD
+MEJOR / COMPLETADO	BEST / COMPLETED
+EL ACTO III SE ABRE AL TERMINAR EL ACTO II.	ACT III UNLOCKS WHEN YOU FINISH ACT II.
+LAS MISIONES REJUGABLES SE ABREN AL TERMINAR EL ACTO I.	REPLAYABLE MISSIONS UNLOCK WHEN YOU FINISH ACT I.
+ESTE ACTO ESTARÁ DISPONIBLE PRONTO.	THIS ACT WILL BE AVAILABLE SOON.
+ESTE ACTO TODAVÍA ESTÁ CERRADO.	THIS ACT IS STILL LOCKED.
+
+# Reposición de viales al terminar la misión (PantallaResultado)
+VIALES REPUESTOS  {0}	VIALS RESTOCKED  {0}
+REPOSICIÓN DE VIALES: ${0} DEDUCIDA DEL SUELDO	VIAL RESTOCK: ${0} DEDUCTED FROM YOUR PAYCHECK
+
+# Mini jefe (BarraJefe, HUDJuego)
+EL CAPATAZ BIÓNICO	THE BIONIC FOREMAN
+DERROTA AL CAPATAZ BIÓNICO	DEFEAT THE BIONIC FOREMAN
+Ese es el Capataz Biónico. Cuidado con sus bolas de energía.	That's the Bionic Foreman. Watch out for his energy balls.
+Rehenes a salvo. Falta el Capataz Biónico en la última sala.	Hostages safe. The Bionic Foreman is still in the last room.
+Capataz Biónico fuera de servicio. Ni se te ocurra pedir horas extra.	Bionic Foreman out of service. Don't even think about asking for overtime.
+DAÑOS + REHENES SIN RESCATAR ({0})	DAMAGE + HOSTAGES NOT RESCUED ({0})
+
+# Habilidades de Maya en el HUD (HabilidadesHeroeHUD)
+BOLA DE ENERGÍA	ENERGY BALL
+REGENERACIÓN	REGENERATION
+CURACIÓN	HEAL
+
+# Tabla de controles (ConstructorControles)
+ATAQUE PESADO	HEAVY ATTACK
+DEFENDER	BLOCK
+RESCATAR REHÉN	RESCUE HOSTAGE
+CLIC DER	RIGHT CLICK
