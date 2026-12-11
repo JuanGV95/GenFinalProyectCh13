@@ -138,7 +138,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7394115886115994917}
   - component: {fileID: 1826383580036794653}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: JR-1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -563,7 +563,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3139784429653498559}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: VisualEffectPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -877,7 +877,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e112bf428a0696449ab3ea863e9d1ec6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
-  owner: {fileID: 0}
+  owner: {fileID: 3393604484857227929}
   damageMultiplier: 1
 --- !u!1 &6821586346143790914
 GameObject:
@@ -1019,9 +1019,9 @@ GameObject:
   - component: {fileID: 4836091748036675859}
   - component: {fileID: 6457581739405607833}
   - component: {fileID: 9159008062523961263}
-  - component: {fileID: 6558662221831770808}
   - component: {fileID: 4258739565655250249}
-  m_Layer: 0
+  - component: {fileID: 3393604484857227929}
+  m_Layer: 10
   m_Name: FinalBoss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1038,7 +1038,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1, z: -0.49}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5436562274727488175}
@@ -1111,27 +1111,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 10
   m_CollisionDetection: 0
---- !u!65 &6558662221831770808
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7295126431683754712}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.8818792, y: 3.1970472, z: 1.307114}
-  m_Center: {x: 0.05906041, y: 1.6182556, z: -0.011812031}
 --- !u!65 &4258739565655250249
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1153,6 +1132,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0.12590575, z: 1.2834898}
   m_Center: {x: 0, y: 0.1063087, z: -0.00000017881393}
+--- !u!114 &3393604484857227929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7295126431683754712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac97343dd6b6a047bfd180be55c7486, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatTarget
 --- !u!1 &7612588631706230005
 GameObject:
   m_ObjectHideFlags: 0
@@ -1299,6 +1290,10 @@ PrefabInstance:
     - target: {fileID: 6941316652721009636, guid: 28a2715a9568030809c59b614fc5c322, type: 3}
       propertyPath: m_Name
       value: ObjectDetection
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941316652721009636, guid: 28a2715a9568030809c59b614fc5c322, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8673851720790473766, guid: 28a2715a9568030809c59b614fc5c322, type: 3}
       propertyPath: m_LocalPosition.x

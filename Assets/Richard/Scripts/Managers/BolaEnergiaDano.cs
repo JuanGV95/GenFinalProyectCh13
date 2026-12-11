@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class BolaEnergiaDano : MonoBehaviour
 {
-    [SerializeField] float dano = 10f;
+    [SerializeField] float dano = 2f;
     [SerializeField] float empuje = 3f;
 
     public CombatTarget origen;   // lo asigna el miniboss
