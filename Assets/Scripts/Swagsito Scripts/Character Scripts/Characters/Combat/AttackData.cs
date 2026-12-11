@@ -11,9 +11,9 @@ public class AttackData : ActionData
 
     [Header("Combat")]
     public HitboxSlot hitboxSlots = HitboxSlot.RightHand;
-    [Min(0f)] public float damage = 10f;
 
-    [Min(0f)] public float knockbackForce = 0f;
+    public HitReactionType hitReaction = HitReactionType.None;
+    [Min(0f)] public float damage = 10f;
     public float TotalDuration => Mathf.Max(0.01f, duration);
 
     public float StartupDuration => Mathf.Clamp(startupDuration, 0f, TotalDuration);
@@ -22,6 +22,16 @@ public class AttackData : ActionData
 
     public float RecoveryDuration => TotalDuration - StartupDuration - ActiveDuration;
 
+    [Header("Knockback Settings")]
+
+    [Min(0f)]
+    public float knockbackForce = 0f;
+
+    [Min(0f)]
+    public float knockbackVerticalForce = 0f;
+
+    [Min(0f)]
+    public float knockbackDuration = 0.2f;
 
     [Header("Action Windows")]
 
@@ -36,4 +46,12 @@ public class AttackData : ActionData
         start = 0.60f,
         end = 1f
     };
+
+    [Header("Attack Visual Effects")]
+
+    public HitboxSlot trailSlots = HitboxSlot.None;
+
+    public AttackPhase trailStartPhase = AttackPhase.Active;
+
+    public AttackPhase trailStopPhase = AttackPhase.Recovery;
 }

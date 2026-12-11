@@ -23,8 +23,20 @@ public class HeroActionResolver
 
     public bool CanStartAction(ActionState nextAction)
     {
-        if (nextAction == null || nextAction == CurrentAction)
+        if (CurrentAction is DeathState || CurrentAction is HitReactionState)
+        {
             return false;
+        }
+
+        if (nextAction == null || nextAction == CurrentAction)
+        {
+            return false;
+        }
+
+        if (nextAction is AbilityState ability && !ability.CanActivate)
+        {
+            return false;
+        }
 
         if (!CanStartInEnvironment(nextAction.Data))
             return false;
@@ -35,7 +47,10 @@ public class HeroActionResolver
         if (!CurrentRules.canBeInterrupted)
             return false;
 
-        if (CurrentAction is AttackState attack && !attack.IsComboWindowOpen) return false;
+        if (CurrentAction is AttackState attack && !attack.IsCancelWindowOpen)
+        {
+            return false;
+        }
 
         return nextAction.Rules.priority > CurrentRules.priority;
     }
@@ -52,32 +67,70 @@ public class HeroActionResolver
 
     public bool TryHandleActionInput()
     {
-        ActionState primary = context.ActionStates.PrimaryAttack;
-        ActionState heavy = context.ActionStates.HeavyAttack;
-        ActionState defense = context.ActionStates.Defense;
+        ActionState bestAction = null;
+        BufferedInput? bestInput = null;
 
-        bool canStartPrimary = Buffer.HasInput(BufferedInput.PrimaryAttack) && CanStartAction(primary);
-
-        bool canStartHeavy = Buffer.HasInput(BufferedInput.HeavyAttack) && CanStartAction(heavy);
-
-        bool canStartDefense = context.Input.DefenseHeld && CanStartAction(defense);
-
-        if (canStartDefense && (!canStartPrimary || defense.Rules.priority >= primary.Rules.priority) && (!canStartHeavy || defense.Rules.priority >= heavy.Rules.priority))
+        if (context.Input.DefenseHeld)
         {
-            return TryStartAction(defense);
+            ConsiderAction(context.ActionStates.Defense, null, ref bestAction, ref bestInput);
         }
 
-        if (canStartHeavy && (!canStartPrimary || heavy.Rules.priority >= primary.Rules.priority))
+        ConsiderAction( context.ActionStates.HeavyAttack, BufferedInput.HeavyAttack, ref bestAction, ref bestInput);
+
+        ConsiderAction(context.ActionStates.PrimaryAttack, BufferedInput.PrimaryAttack, ref bestAction, ref bestInput);
+
+        HeroAbilityLoadout loadout = context.Hero.AbilityLoadout;
+
+        if (loadout != null)
         {
-            return TryStartBufferedAction(BufferedInput.HeavyAttack, heavy);
+            ConsiderAction(loadout.GetAbilityState(AbilitySlot.Ability1), BufferedInput.Ability1, ref bestAction, ref bestInput);
+
+            ConsiderAction(loadout.GetAbilityState(AbilitySlot.Ability2), BufferedInput.Ability2, ref bestAction, ref bestInput);
+
+            ConsiderAction(loadout.GetAbilityState(AbilitySlot.Ability3), BufferedInput.Ability3, ref bestAction, ref bestInput);
         }
 
-        if (canStartPrimary)
+        if (bestAction == null)
+            return false;
+
+        if (bestInput.HasValue)
         {
-            return TryStartBufferedAction(BufferedInput.PrimaryAttack, primary);
+            return TryStartBufferedAction(bestInput.Value, bestAction);
         }
 
-        return false;
+        return TryStartAction(bestAction);
+    }
+
+    public bool TryStartHitReaction(HitReactionState reaction)
+    {
+
+        if ((CurrentAction is DeathState))
+        {
+            return false;   
+        }
+        if (reaction == null || reaction.Data == null)
+            return false;
+
+        if (reaction.Reaction == HitReactionType.None)
+            return false;
+
+        if (CurrentAction is HitReactionState currentReaction)
+        {
+            if ((int)reaction.Reaction <=
+                (int)currentReaction.Reaction)
+            {
+                return false;
+            }
+        }
+
+        HitReactionType resistance = CurrentRules?.reactionResistance ?? HitReactionType.None;
+
+        if ((int)reaction.Reaction <= (int)resistance)
+            return false;
+
+        context.ActionsMachine.ChangeState(reaction);
+
+        return true;
     }
 
     private bool TryStartBufferedAction(BufferedInput input, ActionState action)
@@ -93,6 +146,19 @@ public class HeroActionResolver
         return true;
     }
 
+    public bool TryStartDeath(DeathState deathState)
+    {
+        if (deathState == null)
+            return false;
+
+        if (CurrentAction is DeathState)
+            return false;
+
+        context.ActionsMachine.ChangeState(deathState);
+
+        return true;
+    }
+
     public bool CanStartInEnvironment(ActionData action)
     {
         if (action == null || action.rules == null)
@@ -101,5 +167,23 @@ public class HeroActionResolver
         bool isAirborne = !context.Motor.IsGrounded || context.Motor.IsJumpPending || context.LocomotionMachine.CurrentState is AirborneState;
 
         return action.rules.allowInAir || !isAirborne;
+    }
+    private void ConsiderAction(ActionState candidate, BufferedInput? bufferedInput, ref ActionState bestAction, ref BufferedInput? bestInput)
+    {
+        if (bufferedInput.HasValue && !Buffer.HasInput(bufferedInput.Value))
+        {
+            return;
+        }
+
+        if (!CanStartAction(candidate))
+            return;
+
+        if (bestAction != null && candidate.Rules.priority <= bestAction.Rules.priority)
+        {
+            return;
+        }
+
+        bestAction = candidate;
+        bestInput = bufferedInput;
     }
 }

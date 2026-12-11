@@ -18,4 +18,8 @@ public class ActionRules
     [Min(0)] public int priority = 0;
 
     public bool canBeInterrupted = true;
+
+    [Header("Hit Resistance")]
+
+    public HitReactionType reactionResistance = HitReactionType.None;
 }

@@ -25,11 +25,15 @@ MonoBehaviour:
     allowInAir: 1
     priority: 10
     canBeInterrupted: 1
+    reactionResistance: 1
   startupDuration: 0.15
   activeDuration: 0.1
   hitboxSlots: 3
+  hitReaction: 1
   damage: 25
-  knockbackForce: 0
+  knockbackForce: 5
+  knockbackVerticalForce: 0
+  knockbackDuration: 0.3
   comboWindow:
     enabled: 1
     start: 0.55
@@ -38,3 +42,6 @@ MonoBehaviour:
     enabled: 1
     start: 1
     end: 1
+  trailSlots: 3
+  trailStartPhase: 1
+  trailStopPhase: 3

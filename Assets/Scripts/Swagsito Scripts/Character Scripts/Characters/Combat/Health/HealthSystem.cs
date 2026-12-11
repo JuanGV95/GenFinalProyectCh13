@@ -39,9 +39,7 @@ public class HealthSystem : MonoBehaviour, IDamageable
 
         float previousHealth = CurrentHealth;
 
-        CurrentHealth = Mathf.Max(
-            0f,
-            CurrentHealth - damageInfo.Amount);
+        CurrentHealth = Mathf.Max(0f, CurrentHealth - damageInfo.Amount);
 
         float appliedDamage = previousHealth - CurrentHealth;
 
