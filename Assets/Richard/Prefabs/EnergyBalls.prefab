@@ -166,6 +166,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17d2474215bbf68979a4b5569a567393, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BolaEnergiaDano
-  dano: 10
+  dano: 5
   empuje: 3
   origen: {fileID: 0}

@@ -469,7 +469,7 @@ public partial class @HeroControls: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""bac13f03-ff28-4bb2-b4ca-1736c26c3a18"",
-                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""path"": ""<Gamepad>/buttonEast"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -502,7 +502,7 @@ public partial class @HeroControls: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""72c8aed1-7b6c-4b7d-96e3-051139a73de5"",
-                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""path"": """",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",

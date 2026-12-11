@@ -180,14 +180,19 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
     }
 
      //Function to go to player
+    [Tooltip("Distancia a la que se para frente al jugador para pegarle (se multiplica por su tamaño).")]
+    public float distanciaAtaque = 1f;
+
     public void StartAttack()
     {
-        //float variable to position enemy close to player and stop its movement
-        float [] offsetPostitionEnemy = {-1.5f,1.5f};
-        float postitionVariation = offsetPostitionEnemy[ Random.Range(0,2)];
-        Vector3 vector3 = new Vector3(postitionVariation,0,postitionVariation);
-        //adding or removing z and x position to postition enemy next to player
-        SetFinalPosition(GetPlayerPosition()-vector3);
+        // Antes se paraba a (±1.5, ±1.5) del jugador: unos 2.1 m en diagonal, fuera del alcance de Maya.
+        // Ahora se acerca por su lado a distanciaAtaque, mirando al jugador.
+        Vector3 jugador = GetPlayerPosition();
+        Vector3 desdeJugador = transform.position - jugador;
+        desdeJugador.y = 0f;
+        if (desdeJugador.sqrMagnitude < 0.01f) desdeJugador = -transform.forward;
+        float distancia = distanciaAtaque * Mathf.Max(1f, transform.localScale.x);
+        SetFinalPosition(jugador + desdeJugador.normalized * distancia);
     }
 
       public void DetectingZone()
@@ -267,6 +272,10 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
     
     }
     
+    // Desactivado: con solo tocar al jugador 3 veces (3 x 20 de 50 de vida) el enemigo se destruía.
+    // El daño y la muerte ahora vienen de los golpes de Maya (CombatTarget / Hurtbox -> CombateEnemigo),
+    // que además descuentan el ciborg en el HUD.
+    /*
     void OnCollisionEnter(Collision other)
     {
         if(other.gameObject.tag == "Player")
@@ -276,6 +285,7 @@ public class Enemy1Manager : MonoBehaviour, IEnemy
             IsDead();
         }
     }
+    */
 
 
 

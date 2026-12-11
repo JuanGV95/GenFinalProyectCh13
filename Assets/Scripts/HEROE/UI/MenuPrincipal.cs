@@ -2,6 +2,8 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using System.Collections.Generic;
 using TMPro;
 
 // Control del menú principal.
@@ -34,6 +36,9 @@ public class MenuPrincipal : MonoBehaviour
 
     void Awake()
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        QuitarSalirEnWeb();
+#endif
         if (panelesOcultosAlIniciar == null) return;
         foreach (GameObject p in panelesOcultosAlIniciar)
             if (p != null && p != gameObject) p.SetActive(false);
@@ -59,6 +64,57 @@ public class MenuPrincipal : MonoBehaviour
         if (es == null) return;
         if (es.currentSelectedGameObject == null && ultima != null && ultima.activeInHierarchy)
             es.SetSelectedGameObject(ultima);
+    }
+
+    // En la versión web no se puede cerrar el juego (Application.Quit no hace nada en el navegador):
+    // se oculta la opción SALIR (la que llama a Salir en su On Click) y la ayuda "ESC SALIR",
+    // y la navegación con teclado o mando salta por encima de ella.
+    void QuitarSalirEnWeb()
+    {
+        if (opciones == null) return;
+        List<OpcionMenu> quedan = new List<OpcionMenu>();
+        foreach (OpcionMenu op in opciones)
+        {
+            if (op == null) continue;
+            Button bt = op.GetComponent<Button>();
+            bool esSalir = false;
+            if (bt != null)
+                for (int i = 0; i < bt.onClick.GetPersistentEventCount(); i++)
+                    if (bt.onClick.GetPersistentMethodName(i) == nameof(Salir)) esSalir = true;
+            if (!esSalir) { quedan.Add(op); continue; }
+
+            // Unir a los vecinos de SALIR entre sí antes de ocultarla.
+            if (bt.navigation.mode == Navigation.Mode.Explicit)
+            {
+                Selectable arriba = bt.navigation.selectOnUp, abajo = bt.navigation.selectOnDown;
+                foreach (OpcionMenu otra in opciones)
+                {
+                    Button ob = otra != null ? otra.GetComponent<Button>() : null;
+                    if (ob == null || ob == bt || ob.navigation.mode != Navigation.Mode.Explicit) continue;
+                    Navigation n = ob.navigation;
+                    if (n.selectOnDown == bt) n.selectOnDown = abajo == bt ? null : abajo;
+                    if (n.selectOnUp == bt) n.selectOnUp = arriba == bt ? null : arriba;
+                    ob.navigation = n;
+                }
+            }
+            op.gameObject.SetActive(false);
+        }
+        opciones = quedan.ToArray();
+
+        Transform ayuda = BuscarEnEscena(transform.root, "AyudaSALIR");
+        if (ayuda != null)
+        {
+            ayuda.gameObject.SetActive(false);
+            Transform tecla = ayuda.parent != null ? ayuda.parent.Find("TeclaESC") : null;
+            if (tecla != null) tecla.gameObject.SetActive(false);
+        }
+    }
+
+    static Transform BuscarEnEscena(Transform t, string nombre)
+    {
+        if (t.name == nombre) return t;
+        foreach (Transform h in t) { Transform r = BuscarEnEscena(h, nombre); if (r != null) return r; }
+        return null;
     }
 
     // Para el On Click () de SALIR: cierra el juego (en el Editor detiene el Play).

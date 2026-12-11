@@ -245,3 +245,22 @@ ESTE ACTO TODAVÍA ESTÁ CERRADO.	THIS ACT IS STILL LOCKED.
 # Reposición de viales al terminar la misión (PantallaResultado)
 VIALES REPUESTOS  {0}	VIALS RESTOCKED  {0}
 REPOSICIÓN DE VIALES: ${0} DEDUCIDA DEL SUELDO	VIAL RESTOCK: ${0} DEDUCTED FROM YOUR PAYCHECK
+
+# Mini jefe (BarraJefe, HUDJuego)
+EL CAPATAZ BIÓNICO	THE BIONIC FOREMAN
+DERROTA AL CAPATAZ BIÓNICO	DEFEAT THE BIONIC FOREMAN
+Ese es el Capataz Biónico. Cuidado con sus bolas de energía.	That's the Bionic Foreman. Watch out for his energy balls.
+Rehenes a salvo. Falta el Capataz Biónico en la última sala.	Hostages safe. The Bionic Foreman is still in the last room.
+Capataz Biónico fuera de servicio. Ni se te ocurra pedir horas extra.	Bionic Foreman out of service. Don't even think about asking for overtime.
+DAÑOS + REHENES SIN RESCATAR ({0})	DAMAGE + HOSTAGES NOT RESCUED ({0})
+
+# Habilidades de Maya en el HUD (HabilidadesHeroeHUD)
+BOLA DE ENERGÍA	ENERGY BALL
+REGENERACIÓN	REGENERATION
+CURACIÓN	HEAL
+
+# Tabla de controles (ConstructorControles)
+ATAQUE PESADO	HEAVY ATTACK
+DEFENDER	BLOCK
+RESCATAR REHÉN	RESCUE HOSTAGE
+CLIC DER	RIGHT CLICK

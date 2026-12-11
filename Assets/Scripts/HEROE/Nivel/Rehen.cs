@@ -5,7 +5,8 @@ using UnityEngine.Events;
 using UnityEngine.InputSystem;
 #endif
 
-// Rehén que el jugador libera acercándose y presionando F (o X / cuadrado en el mando).
+// Rehén que el jugador libera acercándose y presionando G (o X / cuadrado en el mando).
+// (F es el ataque pesado de Andrés: por eso se libera con G.)
 // Al liberarlo suma al contador de rehenes del HUD; al liberar a todos, la misión se gana.
 // El HUD cuenta solo cuántos rehenes hay en la escena, así que basta con poner este componente.
 public class Rehen : MonoBehaviour
@@ -23,6 +24,10 @@ public class Rehen : MonoBehaviour
     [SerializeField] float desaparecerTras = 1.5f;
     [Tooltip("Para animaciones, sonidos o diálogos de la Coordinadora al liberarlo.")]
     [SerializeField] UnityEvent alLiberar;
+
+    // Teclas fijas (no dependen del valor guardado en la escena).
+    const string TECLA = "G";
+    const string BOTON_MANDO = "X";
 
     Transform jugador;
     bool avisoVisible;
@@ -44,7 +49,7 @@ public class Rehen : MonoBehaviour
 
         if (cerca && !bloqueado)
         {
-            if (!avisoVisible) { HUDJuego.Instancia?.MostrarAviso(this, tecla, textoAviso); avisoVisible = true; }
+            if (!avisoVisible) { HUDJuego.Instancia?.MostrarAviso(this, TECLA, textoAviso, BOTON_MANDO); avisoVisible = true; }
             if (PresionoInteractuar()) Liberar();
         }
         else if (avisoVisible)
@@ -79,10 +84,10 @@ public class Rehen : MonoBehaviour
     static bool PresionoInteractuar()
     {
 #if ENABLE_INPUT_SYSTEM
-        return (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+        return (Keyboard.current != null && Keyboard.current.gKey.wasPressedThisFrame)
             || (Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame);
 #else
-        return Input.GetKeyDown(KeyCode.F);
+        return Input.GetKeyDown(KeyCode.G);
 #endif
     }
 

@@ -23,6 +23,7 @@ public class HUDJuego : MonoBehaviour
     [SerializeField] private CajaRadio radio;
     [Tooltip("En orden: 0 = Ataque, 1 = Dash, 2 = Tiempo bala...")]
     [SerializeField] private CajaHabilidad[] habilidades;
+    public CajaHabilidad[] Habilidades => habilidades;
     [Tooltip("Aviso de interacción: [E] LIBERAR REHÉN.")]
     [SerializeField] private CajaAviso aviso;
 
@@ -42,6 +43,18 @@ public class HUDJuego : MonoBehaviour
     private object duenoAviso;
     private bool terminada;
 
+    // Mini jefe (MiniBossManager de Richard): si está en la escena, la misión TERMINA al derrotarlo,
+    // con los rehenes que se hayan rescatado hasta ese momento (los que falten se cobran como multa en la Hoja).
+    // Sin mini jefe en la escena, se gana como antes: al rescatar a todos los rehenes.
+    [Header("Mini jefe")]
+    [SerializeField] private string objetivoJefe = "DERROTA AL CAPATAZ BIÓNICO";
+    [TextArea] [SerializeField] private string radioFaltaJefe = "Rehenes a salvo. Falta el Capataz Biónico en la última sala.";
+    [TextArea] [SerializeField] private string radioJefeDerrotado = "Capataz Biónico fuera de servicio. Ni se te ocurra pedir horas extra.";
+    [SerializeField] private float segundosAntesDeVictoria = 2f;
+    private bool hayJefe;
+    private bool jefeDerrotado;
+    public bool JefeVencido => !hayJefe || jefeDerrotado;
+
     // Lo escucha RadioCoordinadora: (rescatados, totales).
     public static event System.Action<int, int> AlRescatarRehen;
 
@@ -51,6 +64,9 @@ public class HUDJuego : MonoBehaviour
         // Vial de Gen H (H / cruceta arriba) y comentarios de la Coordinadora.
         if (FindFirstObjectByType<InyectorGenH>() == null) gameObject.AddComponent<InyectorGenH>();
         if (FindFirstObjectByType<RadioCoordinadora>() == null) gameObject.AddComponent<RadioCoordinadora>();
+        hayJefe = FindFirstObjectByType<MiniBossManager>() != null;
+        // Habilidades de Andrés (HeroAbilityLoadout) en las casillas del HUD.
+        if (GetComponent<HabilidadesHeroeHUD>() == null) gameObject.AddComponent<HabilidadesHeroeHUD>();
     }
 
     // Salas de Richard (ZonaPatrulla): solo se escucha su evento, no se cambia nada.
@@ -119,11 +135,34 @@ public class HUDJuego : MonoBehaviour
         if (objetivo != null) objetivo.MostrarRehenes(ResultadoMision.rehenesRescatados);
         AlRescatarRehen?.Invoke(ResultadoMision.rehenesRescatados, ResultadoMision.rehenesTotales);
 
-        if (ganarAlRescatarTodos && ResultadoMision.rehenesTotales > 0 &&
-            ResultadoMision.rehenesRescatados >= ResultadoMision.rehenesTotales)
+        if (ganarAlRescatarTodos && TodosRescatados())
         {
-            TerminarMision(true);
+            if (!hayJefe) TerminarMision(true);
+            else
+            {
+                MostrarObjetivo(objetivoJefe);
+                Radio(radioFaltaJefe);
+            }
         }
+    }
+
+    private bool TodosRescatados() =>
+        ResultadoMision.rehenesTotales > 0 && ResultadoMision.rehenesRescatados >= ResultadoMision.rehenesTotales;
+
+    // Lo llama BarraJefe cuando el mini jefe muere.
+    public void JefeDerrotado()
+    {
+        if (jefeDerrotado || terminada) return;
+        jefeDerrotado = true;
+        Sonidos.Reproducir(Sonidos.RESCATADO);
+        Radio(radioJefeDerrotado);
+        StartCoroutine(VictoriaConEspera());
+    }
+
+    private System.Collections.IEnumerator VictoriaConEspera()
+    {
+        yield return new WaitForSeconds(segundosAntesDeVictoria);
+        TerminarMision(true);
     }
 
     public void CiborgDesactivado()
@@ -178,11 +217,11 @@ public class HUDJuego : MonoBehaviour
     // ---------- Aviso de interacción ----------
 
     // "dueno" es quien pide el aviso (por ejemplo un Rehen): solo él lo puede ocultar.
-    public void MostrarAviso(object dueno, string tecla, string texto)
+    public void MostrarAviso(object dueno, string tecla, string texto, string botonMando = null)
     {
         if (duenoAviso == null) Sonidos.Reproducir(Sonidos.AVISO);
         duenoAviso = dueno;
-        if (aviso != null) aviso.Mostrar(tecla, texto);
+        if (aviso != null) aviso.Mostrar(tecla, texto, botonMando);
     }
 
     public void OcultarAviso(object dueno)
@@ -229,6 +268,7 @@ public class HUDJuego : MonoBehaviour
     // ---------- Pruebas desde el Inspector (clic derecho sobre el componente) ----------
 
     [ContextMenu("Prueba/Rescatar rehén")] private void PruebaRehen() => RescatarRehen();
+    [ContextMenu("Prueba/Derrotar mini jefe")] private void PruebaJefe() { hayJefe = true; JefeDerrotado(); }
     [ContextMenu("Prueba/Recibir 14 de daño")] private void PruebaDano() { pruebaVida = Mathf.Max(0, pruebaVida - 14); MostrarSalud(pruebaVida, 100); }
     [ContextMenu("Prueba/Sumar 120 de daños")] private void PruebaDanos() => SumarDanos(120);
     [ContextMenu("Prueba/Usar ataque")] private void PruebaAtaque() => UsarHabilidad(0);
