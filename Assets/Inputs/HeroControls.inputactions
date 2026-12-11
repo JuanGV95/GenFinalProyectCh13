@@ -61,6 +61,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "HeavyAttack",
+                    "type": "Button",
+                    "id": "48619bb8-ef40-4afd-bd6a-01d569143c66",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Defense",
                     "type": "Button",
                     "id": "54b2b94c-3e97-4f97-b35f-2aa0ddc2693e",
@@ -285,6 +294,28 @@
                 },
                 {
                     "name": "",
+                    "id": "5a52b10f-4dae-43c4-8804-0af2b2673394",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "HeavyAttack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7cf1f04a-1fdd-4f00-809a-43325f2a3f1d",
+                    "path": "<Gamepad>/leftTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "HeavyAttack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "b6c0455a-89d9-4ad7-a9f8-d0006765889d",
                     "path": "<Mouse>/rightButton",
                     "interactions": "",
@@ -297,7 +328,7 @@
                 {
                     "name": "",
                     "id": "7b724a5d-0a5b-486d-9c4a-cd945cd788ee",
-                    "path": "<Gamepad>/leftTrigger",
+                    "path": "<Gamepad>/rightShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -308,7 +339,7 @@
                 {
                     "name": "",
                     "id": "991a8ba6-2efc-45d3-acc6-950c90a16e7e",
-                    "path": "<Gamepad>/leftShoulder",
+                    "path": "<Gamepad>/buttonNorth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -330,7 +361,7 @@
                 {
                     "name": "",
                     "id": "a95da898-d175-4371-98ea-94419a46105e",
-                    "path": "<Gamepad>/rightShoulder",
+                    "path": "<Gamepad>/leftShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -352,7 +383,7 @@
                 {
                     "name": "",
                     "id": "bac13f03-ff28-4bb2-b4ca-1736c26c3a18",
-                    "path": "<Gamepad>/buttonNorth",
+                    "path": "<Gamepad>/leftTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

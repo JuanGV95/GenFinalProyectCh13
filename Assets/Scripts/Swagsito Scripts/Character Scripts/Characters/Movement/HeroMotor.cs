@@ -36,6 +36,12 @@ public class HeroMotor : MonoBehaviour
 
     public bool HasRecentGroundContact => IsGrounded || Time.time - lastGroundedTime < movementData.groundLossGraceTime;
 
+    private float knockbackTimeRemaining;
+
+    public bool IsUnderKnockback => knockbackTimeRemaining > 0f;
+
+    public float KnockbackTimeRemaining => knockbackTimeRemaining;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -70,7 +76,7 @@ public class HeroMotor : MonoBehaviour
 
     public bool TryJump()
     {
-        if (!IsGrounded || jumpRequested)
+        if (!IsGrounded || jumpRequested || IsUnderKnockback)
             return false;
 
         jumpRequested = true;
@@ -92,17 +98,25 @@ public class HeroMotor : MonoBehaviour
     {
         if (motorEnabled)
         {
-            UpdateMovement(fixedDeltaTime);
+            if (!IsUnderKnockback)
+            {
+                UpdateMovement(fixedDeltaTime);
+            }
             if (rotationAllowed)
             {
                 UpdateRotation(fixedDeltaTime);
             }
-        }
+            if(jumpRequested)
+            {
+                ExecuteJump();
+                jumpRequested = false;
+            }
 
-        if (jumpRequested)
-        {
-            ExecuteJump();
-            jumpRequested = false;
+            ApplyGravity(fixedDeltaTime);
+            if (IsUnderKnockback)
+            {
+                knockbackTimeRemaining = Mathf.Max(0f, knockbackTimeRemaining - fixedDeltaTime);
+            }
         }
 
         ApplyGravity(fixedDeltaTime);
@@ -183,6 +197,17 @@ public class HeroMotor : MonoBehaviour
 
     public void AddVelocityChange(Vector3 velocityChange)
     {
+        rb.AddForce(velocityChange, ForceMode.VelocityChange);
+    }
+    public void ApplyKnockback(Vector3 velocityChange, float duration)
+    {
+        if (velocityChange.sqrMagnitude < 0.0001f)
+            return;
+
+        jumpRequested = false;
+
+        knockbackTimeRemaining = Mathf.Max(knockbackTimeRemaining, Mathf.Max(duration, Time.fixedDeltaTime));
+
         rb.AddForce(velocityChange, ForceMode.VelocityChange);
     }
 
